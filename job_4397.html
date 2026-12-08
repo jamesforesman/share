@@ -1,0 +1,842 @@
+<HTML>
+	<HEAD><TITLE>WebMO Job Summary - 4397</TITLE>
+		<LINK REL="stylesheet" TYPE="text/css" HREF="webmo.css" />
+		<LINK REL="stylesheet" TYPE="text/css" HREF="jquery-ui.min.css" />
+		<LINK REL="stylesheet" TYPE="text/css" HREF="jquery-ui.theme.min.css" />
+		<LINK REL="stylesheet" TYPE="text/css" HREF="jquery.tablesorter.css" />
+		<SCRIPT LANGUAGE="JavaScript" SRC="javascript/jquery.js"></SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript" SRC="javascript/jquery-ui.min.js"></SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript" SRC="javascript/jquery.tablesorter.min.js"></SCRIPT>
+		<!-- Apycom DHTML Tabs -->
+		<SCRIPT TYPE="text/javascript" LANGUAGE="JavaScript1.2" SRC="javascript/apytabs.js"></SCRIPT>
+		<!-- Apycom DHTML Tabs, dhtml-menu.com -->
+	</HEAD>
+	
+	<SCRIPT LANGUAGE="JavaScript" SRC="javascript/view_job.js"></SCRIPT>
+	
+	<SCRIPT LANGUAGE="JavaScript" SRC="javascript/moledit_js/moledit_js.nocache.js"></SCRIPT>
+	
+	<SCRIPT LANGUAGE="JavaScript">
+		var format = "XYZFormat";
+		var jobNumber = 4397;
+		var url_htmlBase = "./";
+		
+		function RawOutput(form) {
+			window.open('./4397/output.txt');
+		}
+		
+		function CheckNotesArea() {
+			if (document.form.notes.value != "")
+				ExpandNotes();
+		}
+				
+		$(document).ready(function(){
+			togglePanel = function(event, ui) {
+					//Code to allow multiple open accordion panels
+					// The accordion believes a panel is being opened
+					if (ui.newHeader[0]) {
+						var currHeader  = ui.newHeader;
+						var currContent = currHeader.next('.ui-accordion-content');
+					// The accordion believes a panel is being closed
+					} else {
+						var currHeader  = ui.oldHeader;
+						var currContent = currHeader.next('.ui-accordion-content');
+					}
+					// Since we've changed the default behavior, this detects the actual status
+					var isPanelSelected = currHeader.attr('aria-selected') == 'true';
+
+					// Toggle the panel's header
+					currHeader.toggleClass('ui-corner-all',isPanelSelected).toggleClass('accordion-header-active ui-state-active ui-corner-top',!isPanelSelected).attr('aria-selected',((!isPanelSelected).toString()));
+					
+					// Toggle the panel's icon
+					currHeader.children('.ui-icon').toggleClass('ui-icon-triangle-1-e',isPanelSelected).toggleClass('ui-icon-triangle-1-s',!isPanelSelected);
+
+					// Toggle the panel's content
+					currContent.toggleClass('accordion-content-active',!isPanelSelected)    
+					if (isPanelSelected) { currContent.slideUp(); }  else { currContent.slideDown(); }
+
+					return false; // Cancel the default action
+			};
+				
+			$('#calculated_quantities_accordion').accordion({
+				heightStyle: "content",
+				collapsible:true,
+				beforeActivate: togglePanel
+			});
+						
+			var doExpand = true;
+			$('.accordion-expand-all')
+			.click(function(){
+				if (doExpand) {
+					$('#calculated_quantities h3.ui-accordion-header').not('[aria-selected=true]').trigger("click");
+					$('.accordion-expand-all').html('Collapse all');
+					doExpand = false;
+				} else {
+					$('#calculated_quantities h3.ui-accordion-header').not('[aria-selected=false]').trigger("click");
+					$('.accordion-expand-all').html('Expand all');
+					doExpand = true;
+				}
+			})
+			.hover(
+				function(){
+					$(this).css("text-decoration", "underline");
+				},
+				function(){
+					$(this).css("text-decoration", "none");
+				});
+				
+			//On desktop, expand the accordions to start with
+			$('.accordion-expand-all').click();
+			
+			//This is for compatability with Pressbooks, which displays the embedded View Job page in a iframe that
+			//may be initially hidden
+			if (window.innerWidth == 0) {
+				var didAppear = false;
+				$(window).resize(
+					function () {
+						if (!didAppear)
+							Translate(document.form);
+						didAppear = true;
+					}
+				);
+			}
+			
+			//Check for 'onload' query parameter
+			const urlParams = new URLSearchParams(window.location.search);
+			const onLoadParam = urlParams.get('onLoad');
+			if (onLoadParam != null) {
+				setTimeout(function() {
+					eval(onLoadParam);
+				}, 1000);
+			}
+			
+		});
+		
+	</SCRIPT>
+	
+	<BODY ONLOAD="Translate(document.form)">
+		
+		<H1>WebMO Job Summary</H1>
+		<H2>4397: SN2 TS B3LYP IRC, Import - Gaussian</H2>
+		
+		
+		
+		<FORM NAME="form">
+			
+		<FORM NAME="form" ACTION="/~chem/cgi-bin/webmo/view_job.cgi" METHOD="POST">
+		
+				<DIV CLASS="tframe" STYLE="width: 95%; height: 85%; min-height: 400px; ">
+			
+				<DIV ID="viewer_area" CLASS="content_area">
+					<SPAN TITLE="Show" CLASS="popup"><IMG ID="expand" SRC="./images/expand.gif" STYLE="display: none" ONCLICK="Expand()"></SPAN>
+					
+					<TABLE CLASS="content_area">
+						<TR ONCLICK="setTimeout('SwapApplets()',50)">
+							<TD COLSPAN=3 VALIGN=TOP HEIGHT=16>
+								<SCRIPT TYPE="text/javascript" LANGUAGE="JavaScript1.2" SRC="./javascript/webmo_tabs.js"></SCRIPT>
+								<SCRIPT TYPE="text/javascript" LANGUAGE="JavaScript1.2" SRC="./javascript/view_tabs.js"></SCRIPT>
+							</TD>
+						</TR>
+						<TR HEIGHT=100%>
+							<TD COLSPAN=3>
+								<!-- Viewer -->
+								<DIV ID="content1" STYLE="height: 100%">
+									<DIV ID="moledit-panel" CLASS="gwt-app" STYLE="height: 100%"
+									viewOnly="true" version="25.2.006p" minerallookupproxy="/"></DIV>
+								</DIV>
+								
+								<!-- Data grapher -->
+								<DIV ID="content2" STYLE="height: 100%">
+									<DIV ID="datagrapher-panel" CLASS="gwt-app" STYLE="height: 100%" ></DIV>
+								</DIV>
+							</TD>
+						</TR>
+						<TR><TD>
+							<CENTER>
+								<BUTTON TYPE="button" ONCLICK="RawOutput(document.form)">Raw Output</BUTTON>
+							</CENTER>
+						</TD</TR>
+					</TABLE>
+				</DIV>
+			
+			</DIV>
+			
+			<DIV ID="notes_area" STYLE="display: none">
+				<TEXTAREA NAME="notes" ROWS=10 COLS=70></TEXTAREA><BR>
+				<BUTTON TYPE="button" ONCLICK="SaveNotes(document.form)"><FONT SIZE=1>Save Notes</FONT></BUTTON>
+			</DIV>
+			
+			<INPUT TYPE="hidden" NAME="operation">
+			<INPUT TYPE="hidden" NAME="model">
+			<INPUT TYPE="hidden" NAME="jobNumber" VALUE="4397">
+			<INPUT TYPE="hidden" NAME="geometry" VALUE="1%200%2e386984%200%2e525590%200%2e898507%0a1%200%2e386984%200%2e525590%20%2d0%2e898507%0a1%20%2d1%2e156454%200%2e578008%200%2e000000%0a6%20%2d0%2e128416%200%2e224252%200%2e000000%0a17%20%2d0%2e217206%20%2d1%2e615909%200%2e000000%0a8%200%2e417719%203%2e035793%200%2e000000%0a1%201%2e233645%202%2e540105%200%2e000000%0a">
+			<INPUT TYPE="hidden" NAME="connections" VALUE="1%204%201%0a2%204%201%0a3%204%201%0a4%205%201%0a6%207%201%0a">
+			<INPUT TYPE="hidden" NAME="zmatrix" VALUE="">
+			<INPUT TYPE="hidden" NAME="charges" VALUE="">
+			
+			<H2 ID="h2_calculated_quantities">Calculated Quantities</H2>
+			
+			<SPAN ID="calculated_quantities">			
+			<SPAN CLASS="accordion-expand-all" STYLE="color: #FFFFFF; font-size: 0.8em">Expand all</SPAN>
+			<DIV ID="calculated_quantities_accordion">
+			
+				<H3>Overview</H3>
+				<DIV ID="overview">
+				
+				<TABLE CLASS="calculated_quantity">
+					<TR CLASS="header">
+						<TD><B>Quantity</B></TD>
+						<TD><B>Value</B></TD>
+					</TR>
+					
+					
+					
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Route</TD>
+						<TD VALIGN="TOP"> # irc(calcfc,maxpoints=40,recorrect=never,phase(4,5)) b3lyp/6-31g(d) scrf(smd,solvent=water)</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Method</TD>
+						<TD VALIGN="TOP">b3lyp</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Stoichiometry</TD>
+						<TD VALIGN="TOP">CH<sub>4</sub>ClO(1-)</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Symmetry</TD>
+						<TD VALIGN="TOP">C1</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Basis</TD>
+						<TD VALIGN="TOP">6-31G(d)</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">RB3LYP Energy</TD>
+						<TD VALIGN="TOP">-576.006106076 Hartree</TD>
+					</TR>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewDipoleMoment()
+			{
+				doViewDipoleMoment("0.4373:11.3113:0:11.3197 Debye");
+			}
+		</SCRIPT>
+		<TR CLASS="job_entry">
+			<TD VALIGN="TOP">Dipole Moment</TD>
+			<TD VALIGN="TOP">11.3197 Debye <A HREF="javascript:ViewDipoleMoment()"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+		</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Server</TD>
+						<TD VALIGN="TOP"> (0)</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">CPU time</TD>
+						<TD VALIGN="TOP">714.6 sec</TD>
+					</TR>
+					
+				</TABLE>
+				
+				</DIV>
+
+	<H3>Geometry Sequence Energies</H3>
+	<DIV ID='geometry_sequence'>
+	
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewGeometrySequenceEnergies()
+			{
+				doViewGeometrySequenceEnergies("-10,-576.006106076:-9,-576.005976131:-8,-576.005702948:-7,-576.004974202:-6,-576.004984100:-5,-576.004269947:-4,-576.003225505:-3,-576.001821326:-2,-576.000482626:-1,-575.999548453:0,-575.999184500:1,-575.999614519:2,-576.001051334:3,-576.003648253:4,-576.007441062:5,-576.012449005:6,-576.018598082:7,-576.025753553:8,-576.033702482:9,-576.042092377:10,-576.050468123:11,-576.058251507:12,-576.064682694:13,-576.068742893:14,-576.070393945:15,-576.072632214:16,-576.071741408:17,-576.074825645:18,-576.072968686");
+			}
+			function DownloadGeometrySequenceEnergies()
+			{
+				document.form.operation.value = "DownloadGeometrySequenceEnergies";
+				document.form.target = "_self";
+				document.form.submit();
+			}
+			function AnimateGeometrySequence(form)
+			{
+				if (form.geometry_sequence.value == '')
+				{
+					alert('No geometry data to animate!');
+					return;
+				}				
+				doAnimateGeometrySequence(form.geometry_sequence.value, form.GeometryAnimationLoop.selectedIndex, Math.round(form.GeometryAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<INPUT TYPE="hidden" NAME="geometry_sequence" VALUE="!Step: -10 (E=-576.006106076)
+1 0.386984 0.525590 0.898507
+1 0.386984 0.525590 -0.898507
+1 -1.156454 0.578008 0.000000
+6 -0.128416 0.224252 0.000000
+17 -0.217206 -1.615909 0.000000
+8 0.417719 3.035793 0.000000
+1 1.233645 2.540105 0.000000
+
+!Step: -9 (E=-576.005976131)
+1 0.434350 0.539005 0.900077
+1 0.434350 0.539005 -0.900077
+1 -1.109425 0.623158 0.000000
+6 -0.092507 0.229376 0.000000
+17 -0.218737 -1.610124 0.000000
+8 0.418546 3.015364 0.000000
+1 1.245690 2.479096 0.000000
+
+!Step: -8 (E=-576.005702948)
+1 0.458402 0.522199 0.903035
+1 0.458402 0.522199 -0.903035
+1 -1.086177 0.613757 0.000000
+6 -0.070081 0.227471 0.000000
+17 -0.219197 -1.592724 0.000000
+8 0.420150 2.980891 0.000000
+1 1.261175 2.511561 0.000000
+
+!Step: -7 (E=-576.004974202)
+1 0.492701 0.522024 0.901279
+1 0.492701 0.522024 -0.901279
+1 -1.052026 0.644387 0.000000
+6 -0.040822 0.267739 0.000000
+17 -0.220615 -1.579347 0.000000
+8 0.426054 2.970329 0.000000
+1 1.287582 2.487262 0.000000
+
+!Step: -6 (E=-576.004984100)
+1 0.516685 0.549406 0.898289
+1 0.516685 0.549406 -0.898289
+1 -1.025456 0.698424 0.000000
+6 -0.026737 0.272322 0.000000
+17 -0.221808 -1.564863 0.000000
+8 0.419908 2.938117 0.000000
+1 1.307662 2.547170 0.000000
+
+!Step: -5 (E=-576.004269947)
+1 0.523225 0.554284 0.900445
+1 0.523225 0.554284 -0.900445
+1 -1.021008 0.711702 0.000000
+6 -0.019728 0.298428 0.000000
+17 -0.221606 -1.556759 0.000000
+8 0.413138 2.901385 0.000000
+1 1.314905 2.532695 0.000000
+
+!Step: -4 (E=-576.003225505)
+1 0.533915 0.574654 0.904608
+1 0.533915 0.574654 -0.904608
+1 -1.015146 0.737000 0.000000
+6 -0.009715 0.332788 0.000000
+17 -0.222191 -1.555864 0.000000
+8 0.405658 2.870786 0.000000
+1 1.323874 2.551305 0.000000
+
+!Step: -3 (E=-576.001821326)
+1 0.542178 0.587859 0.909728
+1 0.542178 0.587859 -0.909728
+1 -1.014609 0.754486 0.000000
+6 -0.001802 0.373311 0.000000
+17 -0.222809 -1.559193 0.000000
+8 0.399903 2.844799 0.000000
+1 1.329839 2.562944 0.000000
+
+!Step: -2 (E=-576.000482626)
+1 0.552470 0.598947 0.914923
+1 0.552470 0.598947 -0.914923
+1 -1.013732 0.771819 0.000000
+6 0.007296 0.415887 0.000000
+17 -0.223697 -1.565104 0.000000
+8 0.393760 2.823124 0.000000
+1 1.332908 2.575387 0.000000
+
+!Step: -1 (E=-575.999548453)
+1 0.561252 0.604539 0.919908
+1 0.561252 0.604539 -0.919908
+1 -1.013505 0.783748 0.000000
+6 0.016421 0.459859 0.000000
+17 -0.224669 -1.572346 0.000000
+8 0.387946 2.804033 0.000000
+1 1.333935 2.585891 0.000000
+
+!Step: 0 (E=-575.999184500)
+1 0.543257 0.516225 0.924425
+1 0.543257 0.516225 -0.924425
+1 -1.038694 0.703319 0.000000
+6 0.000186 0.415762 0.000000
+17 -0.251515 -1.668885 0.000000
+8 0.358508 2.697171 0.000000
+1 1.310163 2.506685 0.000000
+
+!Step: 1 (E=-575.999614519)
+1 0.575716 0.605630 0.928941
+1 0.575716 0.605630 -0.928941
+1 -1.013430 0.800609 0.000000
+6 0.034404 0.549384 0.000000
+17 -0.227908 -1.587704 0.000000
+8 0.379524 2.768028 0.000000
+1 1.336843 2.605199 0.000000
+
+!Step: 2 (E=-576.001051334)
+1 0.581210 0.602041 0.932664
+1 0.581210 0.602041 -0.932664
+1 -1.013290 0.807796 0.000000
+6 0.042851 0.594530 0.000000
+17 -0.229104 -1.595424 0.000000
+8 0.375124 2.750509 0.000000
+1 1.337288 2.615239 0.000000
+
+!Step: 3 (E=-576.003648253)
+1 0.584018 0.595460 0.934405
+1 0.584018 0.595460 -0.934405
+1 -1.012401 0.813978 0.000000
+6 0.050603 0.639814 0.000000
+17 -0.230209 -1.602556 0.000000
+8 0.371436 2.732196 0.000000
+1 1.337309 2.625094 0.000000
+
+!Step: 4 (E=-576.007441062)
+1 0.584913 0.589454 0.934551
+1 0.584913 0.589454 -0.934551
+1 -1.010963 0.817700 0.000000
+6 0.058416 0.685152 0.000000
+17 -0.231306 -1.609457 0.000000
+8 0.367961 2.713619 0.000000
+1 1.336269 2.632061 0.000000
+
+!Step: 5 (E=-576.012449005)
+1 0.584721 0.583606 0.933062
+1 0.584721 0.583606 -0.933062
+1 -1.007962 0.820614 0.000000
+6 0.066209 0.730437 0.000000
+17 -0.232363 -1.616093 0.000000
+8 0.364470 2.694682 0.000000
+1 1.334476 2.635924 0.000000
+
+!Step: 6 (E=-576.018598082)
+1 0.583130 0.579765 0.929898
+1 0.583130 0.579765 -0.929898
+1 -1.003796 0.823890 0.000000
+6 0.073843 0.775513 0.000000
+17 -0.233352 -1.622443 0.000000
+8 0.361050 2.675071 0.000000
+1 1.332410 2.638015 0.000000
+
+!Step: 7 (E=-576.025753553)
+1 0.580884 0.577539 0.925697
+1 0.580884 0.577539 -0.925697
+1 -0.997892 0.829097 0.000000
+6 0.081663 0.820277 0.000000
+17 -0.234317 -1.628564 0.000000
+8 0.357436 2.654923 0.000000
+1 1.329460 2.638379 0.000000
+
+!Step: 8 (E=-576.033702482)
+1 0.577931 0.578318 0.920334
+1 0.577931 0.578318 -0.920334
+1 -0.991159 0.835893 0.000000
+6 0.089454 0.864630 0.000000
+17 -0.235230 -1.634449 0.000000
+8 0.353759 2.634028 0.000000
+1 1.326426 2.639187 0.000000
+
+!Step: 9 (E=-576.042092377)
+1 0.574899 0.580960 0.914441
+1 0.574899 0.580960 -0.914441
+1 -0.983132 0.845652 0.000000
+6 0.097110 0.908693 0.000000
+17 -0.236121 -1.640217 0.000000
+8 0.350127 2.612721 0.000000
+1 1.322168 2.638702 0.000000
+
+!Step: 10 (E=-576.050468123)
+1 0.571400 0.587764 0.907767
+1 0.571400 0.587764 -0.907767
+1 -0.975016 0.857083 0.000000
+6 0.104775 0.952335 0.000000
+17 -0.237030 -1.646018 0.000000
+8 0.346530 2.590985 0.000000
+1 1.318599 2.640933 0.000000
+
+!Step: 11 (E=-576.058251507)
+1 0.568616 0.595022 0.901605
+1 0.568616 0.595022 -0.901605
+1 -0.965169 0.873468 0.000000
+6 0.112489 0.996008 0.000000
+17 -0.237989 -1.652121 0.000000
+8 0.342994 2.569761 0.000000
+1 1.311889 2.638949 0.000000
+
+!Step: 12 (E=-576.064682694)
+1 0.564709 0.611287 0.894196
+1 0.564709 0.611287 -0.894196
+1 -0.957477 0.889094 0.000000
+6 0.120004 1.039075 0.000000
+17 -0.239075 -1.659028 0.000000
+8 0.339817 2.548699 0.000000
+1 1.310503 2.652199 0.000000
+
+!Step: 13 (E=-576.068742893)
+1 0.564781 0.618664 0.890282
+1 0.564781 0.618664 -0.890282
+1 -0.943109 0.921919 0.000000
+6 0.128648 1.083831 0.000000
+17 -0.240606 -1.668433 0.000000
+8 0.336884 2.534530 0.000000
+1 1.292582 2.630351 0.000000
+
+!Step: 14 (E=-576.070393945)
+1 0.559861 0.658688 0.881419
+1 0.559861 0.658688 -0.881419
+1 -0.935655 0.955738 0.000000
+6 0.133625 1.121735 0.000000
+17 -0.242828 -1.683364 0.000000
+8 0.336962 2.529007 0.000000
+1 1.309164 2.706437 0.000000
+
+!Step: 15 (E=-576.072632214)
+1 0.559218 0.674074 0.887789
+1 0.559218 0.674074 -0.887789
+1 -0.942002 0.963360 0.000000
+6 0.137863 1.146156 0.000000
+17 -0.245651 -1.702885 0.000000
+8 0.341674 2.564173 0.000000
+1 1.294111 2.706565 0.000000
+
+!Step: 16 (E=-576.071741408)
+1 0.581036 0.686114 0.886792
+1 0.581036 0.686114 -0.886792
+1 -0.901286 1.079254 0.000000
+6 0.147327 1.160441 0.000000
+17 -0.249702 -1.716103 0.000000
+8 0.337154 2.584218 0.000000
+1 1.297150 2.771431 0.000000
+
+!Step: 17 (E=-576.074825645)
+1 0.582514 0.706007 0.887571
+1 0.582514 0.706007 -0.887571
+1 -0.928810 1.042686 0.000000
+6 0.156213 1.198183 0.000000
+17 -0.252455 -1.735944 0.000000
+8 0.347985 2.606334 0.000000
+1 1.302711 2.801641 0.000000
+
+!Step: 18 (E=-576.072968686)
+1 0.590253 0.807558 0.883954
+1 0.590253 0.807558 -0.883954
+1 -0.922056 1.084733 0.000000
+6 0.162237 1.207860 0.000000
+17 -0.253774 -1.748952 0.000000
+8 0.351939 2.631226 0.000000
+1 1.291583 2.787080 0.000000
+
+">
+		
+				<TABLE CLASS="calculated_quantity">
+					<TR CLASS="header">
+						<TD><B>Step</B></TD>
+						<TD><B>Energy (au)</B></TD>
+						<TD><A HREF="javascript:ViewGeometrySequenceEnergies()"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A>&nbsp;
+						<A HREF="javascript:DownloadGeometrySequenceEnergies()"><SPAN CLASS="popup" TITLE="Download"><IMG SRC="./images/download.gif" BORDER=0></SPAN></A>
+						<A HREF="javascript:AnimateGeometrySequence(document.form)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>-10</TD>
+						<TD>-576.006106076</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>-9</TD>
+						<TD>-576.005976131</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>-8</TD>
+						<TD>-576.005702948</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>-7</TD>
+						<TD>-576.004974202</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>-6</TD>
+						<TD>-576.004984100</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>-5</TD>
+						<TD>-576.004269947</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>-4</TD>
+						<TD>-576.003225505</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>-3</TD>
+						<TD>-576.001821326</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>-2</TD>
+						<TD>-576.000482626</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>-1</TD>
+						<TD>-575.999548453</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>0</TD>
+						<TD>-575.999184500</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>1</TD>
+						<TD>-575.999614519</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>2</TD>
+						<TD>-576.001051334</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>3</TD>
+						<TD>-576.003648253</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>4</TD>
+						<TD>-576.007441062</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>5</TD>
+						<TD>-576.012449005</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>6</TD>
+						<TD>-576.018598082</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>7</TD>
+						<TD>-576.025753553</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>8</TD>
+						<TD>-576.033702482</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>9</TD>
+						<TD>-576.042092377</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>10</TD>
+						<TD>-576.050468123</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>11</TD>
+						<TD>-576.058251507</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>12</TD>
+						<TD>-576.064682694</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>13</TD>
+						<TD>-576.068742893</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>14</TD>
+						<TD>-576.070393945</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>15</TD>
+						<TD>-576.072632214</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>16</TD>
+						<TD>-576.071741408</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>17</TD>
+						<TD>-576.074825645</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>18</TD>
+						<TD>-576.072968686</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>Animation speed</TD>
+						<TD><INPUT TYPE="input" NAME="GeometryAnimationSpeed" SIZE=3 VALUE="5"></TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>Loop</TD>
+						<TD>
+							<SELECT NAME="GeometryAnimationLoop">
+								<OPTION VALUE="0" SELECTED>None
+								<OPTION VALUE="1">Loop
+								<OPTION VALUE="2">Cycle
+							</SELECT>
+						</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+				</TABLE>
+			</DIV>
+	<H3>Rotational Constants</H3>
+	<DIV ID='rotational_constants'>
+	
+				<TABLE CLASS="calculated_quantity">
+					<TR CLASS="header">
+						<TD><B>Constant</B></TD>
+						<TD><B>Frequency (GHz)</B></TD>
+						<TD><B>Frequency (cm<sup>-1</sup>)</B></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>a</TD>
+						<TD>115.7294846</TD>
+						<TD>3.86032008183</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>b</TD>
+						<TD>1.9945994</TD>
+						<TD>0.06653267441</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>c</TD>
+						<TD>1.9858810</TD>
+						<TD>0.06624185989</TD>
+					</TR>									
+				</TABLE>
+			</DIV>
+	<H3>Partial Charges</H3>
+	<DIV ID='partial_charges'>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewPartialCharge_mulliken()
+			{
+				doViewPartialCharge("1,H,0.209908:2,H,0.209908:3,H,0.210167:4,C,-0.511977:5,Cl,-0.206178:6,O,-1.221507:7,H,0.309680");
+			}
+			$(function() {
+  				$("#partial_charge_table").tablesorter();
+			});
+		</SCRIPT>
+				<TABLE ID="partial_charge_table" CLASS="tablesorter calculated_quantity">
+					<THEAD>
+					<TR CLASS="header">
+						<TH><B>Atom</B></TH>
+						<TH><B>Symbol</B></TH>
+						<TH><B>Charge</B></TH>
+						<TH data-sorter="false"><A HREF="javascript:ViewPartialCharge_mulliken()"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TH>
+					</TR>
+					</THEAD>
+					<TBODY>
+					<TR CLASS="job_entry">
+						<TD>1</TD>
+						<TD>H</TD>
+						<TD>0.209908</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>2</TD>
+						<TD>H</TD>
+						<TD>0.209908</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>3</TD>
+						<TD>H</TD>
+						<TD>0.210167</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>4</TD>
+						<TD>C</TD>
+						<TD>-0.511977</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>5</TD>
+						<TD>Cl</TD>
+						<TD>-0.206178</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>6</TD>
+						<TD>O</TD>
+						<TD>-1.221507</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>7</TD>
+						<TD>H</TD>
+						<TD>0.309680</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+				</TBODY>
+				</TABLE>
+		</DIV>
+	<H3>Quote</H3>
+	<DIV ID='quote'>
+	 LET US LEARN TO DREAM, GENTLEMEN, THEN PERHAPS WE SHALL DISCOVER THE TRUTH;  BUT LET US BEWARE OF PUBLISHING OUR DREAMS ABROAD BEFORE THEY HAVE BEEN SCRUTINIZED BY OUR VIGILANT INTELLECT ... LET US ALWAYS ALLOW THE FRUIT TO HANG UNTIL IT IS RIPE.  UNRIPE FRUIT BRINGS EVEN THE GROWER BUT LITTLE PROFIT; IT DAMAGES THE HEALTH OF THOSE WHO CONSUME IT; IT ENDANGERS PARTICULARLY THE YOUTH WHO CANNOT YET DISTINGUISH BETWEEN RIPE AND UNRIPE FRUIT.                                  -- KEKULE, 1890
+	</DIV>
+				
+			</DIV>
+			</SPAN>
+
+
+			</FORM>
+				
+		<SCRIPT LANGUAGE="JavaScript">
+			CheckNotesArea();
+			
+			<!-- Overloaded Javascript functions -->
+			function DownloadCoordinateScan1D() {
+				window.open('./4397/scan4397.csv');
+			}
+			function DownloadCoordinateScan2D() {
+				window.open('./4397/scan4397.csv');
+			}
+			function DownloadGeometrySequenceEnergies() {
+				window.open('./4397/sequence_energies4397.csv');
+			}
+			function SaveMolecularOrbital(mo) {
+				window.open('./4397/job4397_mo1.mo');
+			}
+			function SaveSurface(type) {
+				window.open('./4397/job4397_mo1.mo');
+			}
+			function SaveNBO(mo_index,type) {
+				window.open('./4397/job4397_' + type + '1.mo');
+			}
+			function doViewMolecularOrbital(jobNumber, mo_index) {
+				document.getElementById("moledit-panel").setAttribute("orbitalSrc", "./4397/job4397_mo1.mo");
+				document.moledit.setWavefunction(jobNumber, "mo", mo_index);
+				DisplayApplet(0);
+			}
+			function doViewSurface(jobNumber, type) {
+				document.getElementById("moledit-panel").setAttribute("orbitalSrc", "./4397/job4397_mo1.mo");
+				document.moledit.setWavefunction(jobNumber, type, 0);
+				DisplayApplet(0);
+			}
+			function doViewNBO(jobNumber, type, mo_index) {
+				document.getElementById("moledit-panel").setAttribute("orbitalSrc", "./4397/job4397_" + type + "1.mo");
+				document.moledit.setWavefunction(jobNumber, type, mo_index);
+				DisplayApplet(0);
+			}
+		</SCRIPT>
+
+	</BODY>
+</HTML>

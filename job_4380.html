@@ -1,0 +1,1404 @@
+<HTML>
+	<HEAD><TITLE>WebMO Job Summary - 4380</TITLE>
+		<LINK REL="stylesheet" TYPE="text/css" HREF="webmo.css" />
+		<LINK REL="stylesheet" TYPE="text/css" HREF="jquery-ui.min.css" />
+		<LINK REL="stylesheet" TYPE="text/css" HREF="jquery-ui.theme.min.css" />
+		<LINK REL="stylesheet" TYPE="text/css" HREF="jquery.tablesorter.css" />
+		<SCRIPT LANGUAGE="JavaScript" SRC="javascript/jquery.js"></SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript" SRC="javascript/jquery-ui.min.js"></SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript" SRC="javascript/jquery.tablesorter.min.js"></SCRIPT>
+		<!-- Apycom DHTML Tabs -->
+		<SCRIPT TYPE="text/javascript" LANGUAGE="JavaScript1.2" SRC="javascript/apytabs.js"></SCRIPT>
+		<!-- Apycom DHTML Tabs, dhtml-menu.com -->
+	</HEAD>
+	
+	<SCRIPT LANGUAGE="JavaScript" SRC="javascript/view_job.js"></SCRIPT>
+	
+	<SCRIPT LANGUAGE="JavaScript" SRC="javascript/moledit_js/moledit_js.nocache.js"></SCRIPT>
+	
+	<SCRIPT LANGUAGE="JavaScript">
+		var format = "XYZFormat";
+		var jobNumber = 4380;
+		var url_htmlBase = "./";
+		
+		function RawOutput(form) {
+			window.open('./4380/output.txt');
+		}
+		
+		function CheckNotesArea() {
+			if (document.form.notes.value != "")
+				ExpandNotes();
+		}
+				
+		$(document).ready(function(){
+			togglePanel = function(event, ui) {
+					//Code to allow multiple open accordion panels
+					// The accordion believes a panel is being opened
+					if (ui.newHeader[0]) {
+						var currHeader  = ui.newHeader;
+						var currContent = currHeader.next('.ui-accordion-content');
+					// The accordion believes a panel is being closed
+					} else {
+						var currHeader  = ui.oldHeader;
+						var currContent = currHeader.next('.ui-accordion-content');
+					}
+					// Since we've changed the default behavior, this detects the actual status
+					var isPanelSelected = currHeader.attr('aria-selected') == 'true';
+
+					// Toggle the panel's header
+					currHeader.toggleClass('ui-corner-all',isPanelSelected).toggleClass('accordion-header-active ui-state-active ui-corner-top',!isPanelSelected).attr('aria-selected',((!isPanelSelected).toString()));
+					
+					// Toggle the panel's icon
+					currHeader.children('.ui-icon').toggleClass('ui-icon-triangle-1-e',isPanelSelected).toggleClass('ui-icon-triangle-1-s',!isPanelSelected);
+
+					// Toggle the panel's content
+					currContent.toggleClass('accordion-content-active',!isPanelSelected)    
+					if (isPanelSelected) { currContent.slideUp(); }  else { currContent.slideDown(); }
+
+					return false; // Cancel the default action
+			};
+				
+			$('#calculated_quantities_accordion').accordion({
+				heightStyle: "content",
+				collapsible:true,
+				beforeActivate: togglePanel
+			});
+						
+			var doExpand = true;
+			$('.accordion-expand-all')
+			.click(function(){
+				if (doExpand) {
+					$('#calculated_quantities h3.ui-accordion-header').not('[aria-selected=true]').trigger("click");
+					$('.accordion-expand-all').html('Collapse all');
+					doExpand = false;
+				} else {
+					$('#calculated_quantities h3.ui-accordion-header').not('[aria-selected=false]').trigger("click");
+					$('.accordion-expand-all').html('Expand all');
+					doExpand = true;
+				}
+			})
+			.hover(
+				function(){
+					$(this).css("text-decoration", "underline");
+				},
+				function(){
+					$(this).css("text-decoration", "none");
+				});
+				
+			//On desktop, expand the accordions to start with
+			$('.accordion-expand-all').click();
+			
+			//This is for compatability with Pressbooks, which displays the embedded View Job page in a iframe that
+			//may be initially hidden
+			if (window.innerWidth == 0) {
+				var didAppear = false;
+				$(window).resize(
+					function () {
+						if (!didAppear)
+							Translate(document.form);
+						didAppear = true;
+					}
+				);
+			}
+			
+			//Check for 'onload' query parameter
+			const urlParams = new URLSearchParams(window.location.search);
+			const onLoadParam = urlParams.get('onLoad');
+			if (onLoadParam != null) {
+				setTimeout(function() {
+					eval(onLoadParam);
+				}, 1000);
+			}
+			
+		});
+		
+	</SCRIPT>
+	
+	<BODY ONLOAD="Translate(document.form)">
+		
+		<H1>WebMO Job Summary</H1>
+		<H2>4380: Ene TS B3LYP FREQ, Import - Gaussian</H2>
+		
+		
+		
+		<FORM NAME="form">
+			
+		<FORM NAME="form" ACTION="/~chem/cgi-bin/webmo/view_job.cgi" METHOD="POST">
+		
+				<DIV CLASS="tframe" STYLE="width: 95%; height: 85%; min-height: 400px; ">
+			
+				<DIV ID="viewer_area" CLASS="content_area">
+					<SPAN TITLE="Show" CLASS="popup"><IMG ID="expand" SRC="./images/expand.gif" STYLE="display: none" ONCLICK="Expand()"></SPAN>
+					
+					<TABLE CLASS="content_area">
+						<TR ONCLICK="setTimeout('SwapApplets()',50)">
+							<TD COLSPAN=3 VALIGN=TOP HEIGHT=16>
+								<SCRIPT TYPE="text/javascript" LANGUAGE="JavaScript1.2" SRC="./javascript/webmo_tabs.js"></SCRIPT>
+								<SCRIPT TYPE="text/javascript" LANGUAGE="JavaScript1.2" SRC="./javascript/view_tabs.js"></SCRIPT>
+							</TD>
+						</TR>
+						<TR HEIGHT=100%>
+							<TD COLSPAN=3>
+								<!-- Viewer -->
+								<DIV ID="content1" STYLE="height: 100%">
+									<DIV ID="moledit-panel" CLASS="gwt-app" STYLE="height: 100%"
+									viewOnly="true" version="25.2.006p" minerallookupproxy="/"></DIV>
+								</DIV>
+								
+								<!-- Data grapher -->
+								<DIV ID="content2" STYLE="height: 100%">
+									<DIV ID="datagrapher-panel" CLASS="gwt-app" STYLE="height: 100%" ></DIV>
+								</DIV>
+							</TD>
+						</TR>
+						<TR><TD>
+							<CENTER>
+								<BUTTON TYPE="button" ONCLICK="RawOutput(document.form)">Raw Output</BUTTON>
+							</CENTER>
+						</TD</TR>
+					</TABLE>
+				</DIV>
+			
+			</DIV>
+			
+			<DIV ID="notes_area" STYLE="display: none">
+				<TEXTAREA NAME="notes" ROWS=10 COLS=70></TEXTAREA><BR>
+				<BUTTON TYPE="button" ONCLICK="SaveNotes(document.form)"><FONT SIZE=1>Save Notes</FONT></BUTTON>
+			</DIV>
+			
+			<INPUT TYPE="hidden" NAME="operation">
+			<INPUT TYPE="hidden" NAME="model">
+			<INPUT TYPE="hidden" NAME="jobNumber" VALUE="4380">
+			<INPUT TYPE="hidden" NAME="geometry" VALUE="6%201%2e263255%20%2d1%2e043884%200%2e157100%0a6%201%2e309304%200%2e282951%20%2d0%2e341140%0a6%200%2e527728%201%2e254256%200%2e268424%0a6%20%2d1%2e424427%200%2e536162%20%2d0%2e110459%0a6%20%2d1%2e461979%20%2d0%2e867419%20%2d0%2e022679%0a1%20%2d0%2e029976%20%2d1%2e242585%200%2e020219%0a1%201%2e316939%20%2d1%2e172696%201%2e241299%0a1%201%2e805717%20%2d1%2e820201%20%2d0%2e383482%0a1%201%2e597734%200%2e431274%20%2d1%2e382311%0a1%200%2e477401%202%2e257668%20%2d0%2e148629%0a1%200%2e404476%201%2e216085%201%2e348855%0a1%20%2d1%2e824310%201%2e126376%200%2e709124%0a1%20%2d1%2e541157%201%2e001594%20%2d1%2e085008%0a1%20%2d1%2e669285%20%2d1%2e442284%20%2d0%2e924362%0a1%20%2d1%2e820829%20%2d1%2e327624%200%2e896818%0a">
+			<INPUT TYPE="hidden" NAME="connections" VALUE="1%202%201%0a2%203%201%0a4%205%201%0a1%207%201%0a1%208%201%0a2%209%201%0a3%2010%201%0a3%2011%201%0a4%2012%201%0a4%2013%201%0a5%2014%201%0a5%2015%201%0a">
+			<INPUT TYPE="hidden" NAME="zmatrix" VALUE="">
+			<INPUT TYPE="hidden" NAME="charges" VALUE="">
+			
+			<H2 ID="h2_calculated_quantities">Calculated Quantities</H2>
+			
+			<SPAN ID="calculated_quantities">			
+			<SPAN CLASS="accordion-expand-all" STYLE="color: #FFFFFF; font-size: 0.8em">Expand all</SPAN>
+			<DIV ID="calculated_quantities_accordion">
+			
+				<H3>Overview</H3>
+				<DIV ID="overview">
+				
+				<TABLE CLASS="calculated_quantity">
+					<TR CLASS="header">
+						<TD><B>Quantity</B></TD>
+						<TD><B>Value</B></TD>
+					</TR>
+					
+					
+					
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Route</TD>
+						<TD VALIGN="TOP"> # freq b3lyp/6-31g(d)</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Method</TD>
+						<TD VALIGN="TOP">b3lyp</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Stoichiometry</TD>
+						<TD VALIGN="TOP">C<sub>5</sub>H<sub>10</sub></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Symmetry</TD>
+						<TD VALIGN="TOP">C1</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Basis</TD>
+						<TD VALIGN="TOP">6-31G(d)</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">RB3LYP Energy</TD>
+						<TD VALIGN="TOP">-196.442362209 Hartree</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">ZPE</TD>
+						<TD VALIGN="TOP">0.131584 Hartree</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Conditions</TD>
+						<TD VALIGN="TOP">298.150K, 1.00000 atm</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Internal Energy</TD>
+						<TD VALIGN="TOP">-196.305047 Hartree</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Enthalpy</TD>
+						<TD VALIGN="TOP">-196.304102 Hartree</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Free Energy</TD>
+						<TD VALIGN="TOP">-196.339157 Hartree</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">C<sub>v</sub></TD>
+						<TD VALIGN="TOP">22.029 cal/mol-K</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Entropy</TD>
+						<TD VALIGN="TOP">73.778 cal/mol-K</TD>
+					</TR>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewDipoleMoment()
+			{
+				doViewDipoleMoment("0.225:-0.1425:0.0398:0.2693 Debye");
+			}
+		</SCRIPT>
+		<TR CLASS="job_entry">
+			<TD VALIGN="TOP">Dipole Moment</TD>
+			<TD VALIGN="TOP">0.2693 Debye <A HREF="javascript:ViewDipoleMoment()"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+		</TR>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode1(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.06,-0.05,0.01:2,0.00,0.06,0.00:3,0.10,0.01,0.00:4,-0.08,-0.07,-0.01:5,-0.11,0.06,-0.01:6,0.87,-0.16,0.00:7,0.22,0.04,0.02:8,0.10,0.04,0.03:9,0.01,0.04,0.00:10,-0.02,0.00,-0.02:11,-0.07,-0.04,-0.02:12,0.13,0.00,0.03:13,0.08,-0.01,0.00:14,0.23,-0.06,0.00:15,0.14,-0.04,0.03", 1, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode1(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.06,-0.05,0.01:2,0.00,0.06,0.00:3,0.10,0.01,0.00:4,-0.08,-0.07,-0.01:5,-0.11,0.06,-0.01:6,0.87,-0.16,0.00:7,0.22,0.04,0.02:8,0.10,0.04,0.03:9,0.01,0.04,0.00:10,-0.02,0.00,-0.02:11,-0.07,-0.04,-0.02:12,0.13,0.00,0.03:13,0.08,-0.01,0.00:14,0.23,-0.06,0.00:15,0.14,-0.04,0.03", 1, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode2(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.02,0.02,0.10:2,0.01,-0.04,-0.02:3,0.07,0.06,-0.10:4,-0.06,-0.01,0.17:5,0.02,-0.03,-0.15:6,-0.05,0.01,-0.03:7,-0.15,0.11,0.11:8,0.01,-0.04,0.22:9,0.01,-0.15,-0.04:10,0.05,0.00,-0.24:11,0.12,0.20,-0.09:12,0.04,-0.23,0.38:13,-0.21,0.23,0.30:14,0.09,0.18,-0.30:15,-0.03,-0.26,-0.28", 2, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode2(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.02,0.02,0.10:2,0.01,-0.04,-0.02:3,0.07,0.06,-0.10:4,-0.06,-0.01,0.17:5,0.02,-0.03,-0.15:6,-0.05,0.01,-0.03:7,-0.15,0.11,0.11:8,0.01,-0.04,0.22:9,0.01,-0.15,-0.04:10,0.05,0.00,-0.24:11,0.12,0.20,-0.09:12,0.04,-0.23,0.38:13,-0.21,0.23,0.30:14,0.09,0.18,-0.30:15,-0.03,-0.26,-0.28", 2, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode3(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.08,0.00,-0.06:2,0.04,0.00,0.06:3,0.24,0.16,0.06:4,-0.23,-0.07,-0.09:5,0.09,-0.09,0.04:6,-0.35,0.17,-0.16:7,-0.32,-0.17,-0.08:8,-0.21,-0.04,-0.13:9,0.15,0.04,0.10:10,0.34,0.14,0.00:11,0.04,0.16,0.03:12,-0.11,-0.01,-0.08:13,-0.20,-0.14,-0.12:14,-0.20,-0.16,0.15:15,0.21,0.00,0.14", 3, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode3(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.08,0.00,-0.06:2,0.04,0.00,0.06:3,0.24,0.16,0.06:4,-0.23,-0.07,-0.09:5,0.09,-0.09,0.04:6,-0.35,0.17,-0.16:7,-0.32,-0.17,-0.08:8,-0.21,-0.04,-0.13:9,0.15,0.04,0.10:10,0.34,0.14,0.00:11,0.04,0.16,0.03:12,-0.11,-0.01,-0.08:13,-0.20,-0.14,-0.12:14,-0.20,-0.16,0.15:15,0.21,0.00,0.14", 3, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode4(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,-0.04,-0.05:2,0.16,0.03,0.10:3,-0.11,-0.04,-0.11:4,-0.02,0.02,0.04:5,-0.03,0.03,0.03:6,0.09,-0.02,-0.30:7,-0.27,-0.17,-0.05:8,0.17,0.04,0.01:9,0.53,0.12,0.21:10,-0.03,-0.04,-0.14:11,-0.25,0.02,-0.12:12,0.08,0.00,0.10:13,-0.24,0.02,0.06:14,-0.26,0.02,0.09:15,0.28,0.01,0.14", 4, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode4(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,-0.04,-0.05:2,0.16,0.03,0.10:3,-0.11,-0.04,-0.11:4,-0.02,0.02,0.04:5,-0.03,0.03,0.03:6,0.09,-0.02,-0.30:7,-0.27,-0.17,-0.05:8,0.17,0.04,0.01:9,0.53,0.12,0.21:10,-0.03,-0.04,-0.14:11,-0.25,0.02,-0.12:12,0.08,0.00,0.10:13,-0.24,0.02,0.06:14,-0.26,0.02,0.09:15,0.28,0.01,0.14", 4, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode5(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.24,-0.02,-0.06:2,-0.08,0.05,0.08:3,-0.01,0.16,-0.01:4,0.33,-0.11,0.03:5,-0.02,-0.09,0.00:6,0.06,-0.14,-0.22:7,-0.31,-0.13,-0.06:8,-0.09,0.08,-0.06:9,-0.10,0.03,0.07:10,-0.03,0.06,-0.26:11,0.07,0.46,0.01:12,0.29,-0.08,-0.01:13,0.33,-0.13,0.03:14,-0.11,-0.07,0.01:15,0.11,-0.08,0.05", 5, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode5(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.24,-0.02,-0.06:2,-0.08,0.05,0.08:3,-0.01,0.16,-0.01:4,0.33,-0.11,0.03:5,-0.02,-0.09,0.00:6,0.06,-0.14,-0.22:7,-0.31,-0.13,-0.06:8,-0.09,0.08,-0.06:9,-0.10,0.03,0.07:10,-0.03,0.06,-0.26:11,0.07,0.46,0.01:12,0.29,-0.08,-0.01:13,0.33,-0.13,0.03:14,-0.11,-0.07,0.01:15,0.11,-0.08,0.05", 5, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode6(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.09,-0.11,-0.03:2,-0.05,-0.03,0.12:3,-0.04,0.08,-0.04:4,-0.04,0.03,0.01:5,0.03,0.03,0.00:6,0.03,0.00,0.20:7,0.40,-0.41,-0.08:8,-0.07,0.04,-0.41:9,-0.14,-0.06,0.09:10,0.02,-0.03,-0.33:11,-0.10,0.39,-0.04:12,-0.11,0.01,-0.01:13,0.01,0.03,0.00:14,0.22,0.04,-0.05:15,-0.15,0.01,-0.08", 6, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode6(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.09,-0.11,-0.03:2,-0.05,-0.03,0.12:3,-0.04,0.08,-0.04:4,-0.04,0.03,0.01:5,0.03,0.03,0.00:6,0.03,0.00,0.20:7,0.40,-0.41,-0.08:8,-0.07,0.04,-0.41:9,-0.14,-0.06,0.09:10,0.02,-0.03,-0.33:11,-0.10,0.39,-0.04:12,-0.11,0.01,-0.01:13,0.01,0.03,0.00:14,0.22,0.04,-0.05:15,-0.15,0.01,-0.08", 6, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode7(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.19,-0.05,0.01:2,-0.06,-0.02,-0.02:3,-0.08,-0.06,-0.02:4,-0.02,0.06,-0.01:5,0.31,0.09,0.02:6,0.18,0.05,0.03:7,-0.08,0.00,0.01:8,-0.24,-0.10,0.02:9,-0.04,-0.03,-0.01:10,-0.06,-0.02,0.09:11,-0.17,-0.17,-0.03:12,-0.06,-0.02,0.03:13,-0.13,0.05,0.01:14,0.59,-0.02,0.02:15,0.52,-0.03,0.03", 7, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode7(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.19,-0.05,0.01:2,-0.06,-0.02,-0.02:3,-0.08,-0.06,-0.02:4,-0.02,0.06,-0.01:5,0.31,0.09,0.02:6,0.18,0.05,0.03:7,-0.08,0.00,0.01:8,-0.24,-0.10,0.02:9,-0.04,-0.03,-0.01:10,-0.06,-0.02,0.09:11,-0.17,-0.17,-0.03:12,-0.06,-0.02,0.03:13,-0.13,0.05,0.01:14,0.59,-0.02,0.02:15,0.52,-0.03,0.03", 7, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode8(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.09,-0.04,0.03:2,-0.12,-0.04,0.02:3,0.00,0.01,0.04:4,-0.01,0.03,-0.04:5,0.03,0.04,-0.04:6,0.11,-0.12,-0.34:7,-0.13,-0.02,0.04:8,0.35,0.07,0.13:9,-0.35,-0.11,-0.06:10,-0.06,-0.04,-0.07:11,0.08,0.11,0.06:12,0.22,0.02,0.07:13,-0.19,0.07,-0.01:14,-0.39,0.01,0.07:15,0.45,0.09,0.14", 8, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode8(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.09,-0.04,0.03:2,-0.12,-0.04,0.02:3,0.00,0.01,0.04:4,-0.01,0.03,-0.04:5,0.03,0.04,-0.04:6,0.11,-0.12,-0.34:7,-0.13,-0.02,0.04:8,0.35,0.07,0.13:9,-0.35,-0.11,-0.06:10,-0.06,-0.04,-0.07:11,0.08,0.11,0.06:12,0.22,0.02,0.07:13,-0.19,0.07,-0.01:14,-0.39,0.01,0.07:15,0.45,0.09,0.14", 8, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode9(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.03,-0.04,-0.05:2,-0.07,-0.03,-0.02:3,0.01,0.02,0.01:4,-0.03,0.02,0.05:5,0.03,0.02,0.05:6,0.05,-0.15,-0.18:7,-0.36,0.08,-0.02:8,0.45,0.06,0.24:9,0.19,0.09,0.07:10,0.08,-0.01,-0.06:11,0.01,0.09,0.01:12,-0.32,0.15,-0.19:13,0.35,-0.13,-0.07:14,0.23,0.14,-0.08:15,-0.22,-0.10,-0.10", 9, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode9(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.03,-0.04,-0.05:2,-0.07,-0.03,-0.02:3,0.01,0.02,0.01:4,-0.03,0.02,0.05:5,0.03,0.02,0.05:6,0.05,-0.15,-0.18:7,-0.36,0.08,-0.02:8,0.45,0.06,0.24:9,0.19,0.09,0.07:10,0.08,-0.01,-0.06:11,0.01,0.09,0.01:12,-0.32,0.15,-0.19:13,0.35,-0.13,-0.07:14,0.23,0.14,-0.08:15,-0.22,-0.10,-0.10", 9, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode10(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.01,0.02,-0.01:2,0.13,0.03,0.02:3,-0.01,-0.06,0.04:4,-0.04,0.01,0.02:5,-0.01,0.01,0.00:6,0.03,0.14,-0.16:7,-0.16,-0.02,-0.01:8,-0.14,-0.10,0.02:9,-0.44,-0.13,-0.16:10,-0.43,-0.20,-0.26:11,0.32,0.25,0.09:12,-0.21,0.13,-0.15:13,0.20,-0.13,-0.07:14,0.05,0.04,-0.03:15,0.13,-0.12,-0.01", 10, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode10(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.01,0.02,-0.01:2,0.13,0.03,0.02:3,-0.01,-0.06,0.04:4,-0.04,0.01,0.02:5,-0.01,0.01,0.00:6,0.03,0.14,-0.16:7,-0.16,-0.02,-0.01:8,-0.14,-0.10,0.02:9,-0.44,-0.13,-0.16:10,-0.43,-0.20,-0.26:11,0.32,0.25,0.09:12,-0.21,0.13,-0.15:13,0.20,-0.13,-0.07:14,0.05,0.04,-0.03:15,0.13,-0.12,-0.01", 10, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode11(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.01,-0.01,-0.04:2,0.02,0.00,0.00:3,0.00,-0.02,0.03:4,0.00,0.00,-0.04:5,0.01,0.00,-0.01:6,0.01,-0.04,0.04:7,-0.12,0.10,-0.02:8,0.11,-0.04,0.12:9,0.01,0.08,0.01:10,-0.09,-0.09,-0.14:11,0.09,0.17,0.05:12,-0.14,-0.39,0.19:13,0.04,0.40,0.15:14,0.14,-0.38,0.21:15,-0.22,0.44,0.12", 11, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode11(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.01,-0.01,-0.04:2,0.02,0.00,0.00:3,0.00,-0.02,0.03:4,0.00,0.00,-0.04:5,0.01,0.00,-0.01:6,0.01,-0.04,0.04:7,-0.12,0.10,-0.02:8,0.11,-0.04,0.12:9,0.01,0.08,0.01:10,-0.09,-0.09,-0.14:11,0.09,0.17,0.05:12,-0.14,-0.39,0.19:13,0.04,0.40,0.15:14,0.14,-0.38,0.21:15,-0.22,0.44,0.12", 11, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode12(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.02,-0.01,-0.02:2,-0.01,0.01,0.00:3,0.04,-0.02,0.03:4,-0.04,-0.03,-0.03:5,0.08,0.00,0.03:6,-0.07,-0.07,0.11:7,0.02,0.11,-0.01:8,0.04,-0.02,0.06:9,0.07,0.16,0.05:10,-0.47,-0.16,-0.22:11,-0.20,0.04,-0.01:12,0.55,0.16,0.11:13,0.00,0.01,-0.01:14,-0.16,0.25,-0.07:15,-0.36,0.05,-0.12", 12, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode12(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.02,-0.01,-0.02:2,-0.01,0.01,0.00:3,0.04,-0.02,0.03:4,-0.04,-0.03,-0.03:5,0.08,0.00,0.03:6,-0.07,-0.07,0.11:7,0.02,0.11,-0.01:8,0.04,-0.02,0.06:9,0.07,0.16,0.05:10,-0.47,-0.16,-0.22:11,-0.20,0.04,-0.01:12,0.55,0.16,0.11:13,0.00,0.01,-0.01:14,-0.16,0.25,-0.07:15,-0.36,0.05,-0.12", 12, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode13(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.01,-0.01,-0.06:2,0.00,-0.01,0.00:3,-0.02,-0.04,0.06:4,0.03,0.01,-0.02:5,-0.03,0.00,0.01:6,0.00,0.02,0.12:7,0.09,0.41,-0.01:8,-0.09,-0.25,0.20:9,-0.05,0.32,0.04:10,0.39,-0.12,-0.22:11,-0.08,0.36,0.07:12,0.04,0.03,-0.03:13,-0.37,-0.13,-0.05:14,0.12,0.04,-0.05:15,0.11,-0.17,-0.02", 13, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode13(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.01,-0.01,-0.06:2,0.00,-0.01,0.00:3,-0.02,-0.04,0.06:4,0.03,0.01,-0.02:5,-0.03,0.00,0.01:6,0.00,0.02,0.12:7,0.09,0.41,-0.01:8,-0.09,-0.25,0.20:9,-0.05,0.32,0.04:10,0.39,-0.12,-0.22:11,-0.08,0.36,0.07:12,0.04,0.03,-0.03:13,-0.37,-0.13,-0.05:14,0.12,0.04,-0.05:15,0.11,-0.17,-0.02", 13, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode14(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.02,0.04,0.03:2,-0.08,-0.03,-0.03:3,0.02,-0.04,0.02:4,-0.02,-0.01,0.05:5,0.00,0.00,-0.06:6,-0.04,0.12,0.04:7,0.18,0.08,0.02:8,-0.25,-0.06,-0.10:9,0.40,0.21,0.14:10,-0.06,-0.16,-0.23:11,-0.08,0.13,0.01:12,-0.09,0.07,-0.05:13,0.54,0.08,0.03:14,-0.22,-0.09,0.05:15,0.37,0.03,0.10", 14, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode14(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.02,0.04,0.03:2,-0.08,-0.03,-0.03:3,0.02,-0.04,0.02:4,-0.02,-0.01,0.05:5,0.00,0.00,-0.06:6,-0.04,0.12,0.04:7,0.18,0.08,0.02:8,-0.25,-0.06,-0.10:9,0.40,0.21,0.14:10,-0.06,-0.16,-0.23:11,-0.08,0.13,0.01:12,-0.09,0.07,-0.05:13,0.54,0.08,0.03:14,-0.22,-0.09,0.05:15,0.37,0.03,0.10", 14, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode15(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.03,0.07,0.01:2,-0.06,-0.03,-0.01:3,0.01,-0.04,0.02:4,0.00,0.01,-0.04:5,-0.07,0.01,0.03:6,-0.06,0.17,0.01:7,-0.25,-0.24,-0.02:8,0.01,0.18,-0.16:9,0.32,-0.05,0.10:10,-0.10,-0.09,-0.08:11,0.40,0.07,0.07:12,0.34,0.07,0.07:13,-0.20,0.04,-0.01:14,0.49,-0.13,-0.01:15,0.08,-0.17,-0.01", 15, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode15(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.03,0.07,0.01:2,-0.06,-0.03,-0.01:3,0.01,-0.04,0.02:4,0.00,0.01,-0.04:5,-0.07,0.01,0.03:6,-0.06,0.17,0.01:7,-0.25,-0.24,-0.02:8,0.01,0.18,-0.16:9,0.32,-0.05,0.10:10,-0.10,-0.09,-0.08:11,0.40,0.07,0.07:12,0.34,0.07,0.07:13,-0.20,0.04,-0.01:14,0.49,-0.13,-0.01:15,0.08,-0.17,-0.01", 15, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode16(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.11,0.04,0.01:2,0.01,-0.01,0.01:3,0.01,-0.06,0.01:4,0.00,0.01,0.00:5,0.04,0.00,-0.01:6,0.03,-0.22,0.08:7,0.38,0.04,-0.01:8,0.29,0.42,-0.14:9,0.19,-0.04,0.06:10,0.04,-0.11,-0.11:11,0.40,0.12,0.07:12,-0.27,-0.05,-0.08:13,-0.25,-0.13,-0.05:14,-0.26,0.12,-0.02:15,-0.06,0.07,-0.02", 16, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode16(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.11,0.04,0.01:2,0.01,-0.01,0.01:3,0.01,-0.06,0.01:4,0.00,0.01,0.00:5,0.04,0.00,-0.01:6,0.03,-0.22,0.08:7,0.38,0.04,-0.01:8,0.29,0.42,-0.14:9,0.19,-0.04,0.06:10,0.04,-0.11,-0.11:11,0.40,0.12,0.07:12,-0.27,-0.05,-0.08:13,-0.25,-0.13,-0.05:14,-0.26,0.12,-0.02:15,-0.06,0.07,-0.02", 16, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode17(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.03,0.09,-0.01:2,0.02,0.00,0.06:3,-0.03,-0.10,-0.04:4,-0.06,-0.02,0.00:5,0.02,-0.02,0.01:6,0.02,0.05,-0.08:7,-0.03,0.02,-0.03:8,0.10,0.24,-0.09:9,-0.33,-0.07,-0.05:10,0.64,-0.07,-0.06:11,-0.05,0.03,-0.04:12,0.34,0.11,0.08:13,0.40,0.16,0.04:14,0.01,-0.02,0.02:15,-0.10,0.03,-0.01", 17, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode17(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.03,0.09,-0.01:2,0.02,0.00,0.06:3,-0.03,-0.10,-0.04:4,-0.06,-0.02,0.00:5,0.02,-0.02,0.01:6,0.02,0.05,-0.08:7,-0.03,0.02,-0.03:8,0.10,0.24,-0.09:9,-0.33,-0.07,-0.05:10,0.64,-0.07,-0.06:11,-0.05,0.03,-0.04:12,0.34,0.11,0.08:13,0.40,0.16,0.04:14,0.01,-0.02,0.02:15,-0.10,0.03,-0.01", 17, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode18(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,-0.10,0.00:2,0.02,0.03,-0.02:3,-0.12,0.06,-0.01:4,-0.06,-0.01,-0.02:5,0.04,-0.02,-0.01:6,0.07,-0.06,0.09:7,0.11,0.07,0.02:8,-0.08,-0.26,0.14:9,0.19,0.06,0.02:10,0.13,0.19,0.25:11,0.70,0.12,0.11:12,0.28,0.15,0.03:13,0.21,0.07,-0.01:14,-0.13,0.03,-0.01:15,-0.03,0.02,-0.01", 18, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode18(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,-0.10,0.00:2,0.02,0.03,-0.02:3,-0.12,0.06,-0.01:4,-0.06,-0.01,-0.02:5,0.04,-0.02,-0.01:6,0.07,-0.06,0.09:7,0.11,0.07,0.02:8,-0.08,-0.26,0.14:9,0.19,0.06,0.02:10,0.13,0.19,0.25:11,0.70,0.12,0.11:12,0.28,0.15,0.03:13,0.21,0.07,-0.01:14,-0.13,0.03,-0.01:15,-0.03,0.02,-0.01", 18, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode19(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.05,-0.04,-0.06:2,0.04,-0.04,0.04:3,0.01,0.05,-0.01:4,-0.02,0.08,0.01:5,-0.05,-0.07,-0.02:6,-0.32,0.00,0.21:7,0.29,0.30,-0.03:8,0.39,0.16,0.11:9,-0.06,-0.12,0.00:10,-0.23,0.07,0.08:11,-0.10,-0.08,-0.02:12,0.14,0.21,-0.01:13,0.15,0.16,0.02:14,0.19,-0.28,0.06:15,0.30,-0.23,0.04", 19, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode19(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.05,-0.04,-0.06:2,0.04,-0.04,0.04:3,0.01,0.05,-0.01:4,-0.02,0.08,0.01:5,-0.05,-0.07,-0.02:6,-0.32,0.00,0.21:7,0.29,0.30,-0.03:8,0.39,0.16,0.11:9,-0.06,-0.12,0.00:10,-0.23,0.07,0.08:11,-0.10,-0.08,-0.02:12,0.14,0.21,-0.01:13,0.15,0.16,0.02:14,0.19,-0.28,0.06:15,0.30,-0.23,0.04", 19, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode20(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.01,-0.01,0.03:2,0.02,0.01,-0.05:3,-0.01,0.01,0.03:4,0.01,0.04,-0.12:5,-0.01,-0.04,0.12:6,0.02,-0.07,-0.12:7,0.09,-0.09,0.02:8,-0.01,0.02,-0.03:9,0.05,-0.02,-0.05:10,0.01,-0.01,-0.02:11,-0.09,0.12,0.02:12,-0.14,-0.35,0.10:13,0.16,0.53,0.09:14,-0.11,0.35,-0.11:15,0.11,-0.52,-0.07", 20, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode20(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.01,-0.01,0.03:2,0.02,0.01,-0.05:3,-0.01,0.01,0.03:4,0.01,0.04,-0.12:5,-0.01,-0.04,0.12:6,0.02,-0.07,-0.12:7,0.09,-0.09,0.02:8,-0.01,0.02,-0.03:9,0.05,-0.02,-0.05:10,0.01,-0.01,-0.02:11,-0.09,0.12,0.02:12,-0.14,-0.35,0.10:13,0.16,0.53,0.09:14,-0.11,0.35,-0.11:15,0.11,-0.52,-0.07", 20, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode21(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.03,0.05,-0.11:2,-0.03,-0.07,0.12:3,-0.01,0.02,-0.03:4,0.00,-0.11,-0.03:5,-0.01,0.11,0.03:6,-0.04,0.18,0.01:7,0.06,0.52,-0.06:8,-0.08,-0.08,0.00:9,0.12,-0.49,0.11:10,-0.11,0.06,0.09:11,0.15,-0.13,-0.01:12,-0.04,-0.35,0.10:13,0.10,-0.06,-0.01:14,0.01,0.33,-0.11:15,0.10,0.05,0.03", 21, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode21(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.03,0.05,-0.11:2,-0.03,-0.07,0.12:3,-0.01,0.02,-0.03:4,0.00,-0.11,-0.03:5,-0.01,0.11,0.03:6,-0.04,0.18,0.01:7,0.06,0.52,-0.06:8,-0.08,-0.08,0.00:9,0.12,-0.49,0.11:10,-0.11,0.06,0.09:11,0.15,-0.13,-0.01:12,-0.04,-0.35,0.10:13,0.10,-0.06,-0.01:14,0.01,0.33,-0.11:15,0.10,0.05,0.03", 21, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode22(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,-0.03,0.01:2,-0.04,0.03,0.09:3,0.05,-0.03,-0.11:4,0.01,-0.01,-0.02:5,-0.01,0.02,0.02:6,-0.16,0.11,0.06:7,-0.01,-0.01,0.02:8,0.07,0.00,0.04:9,-0.28,0.72,0.12:10,-0.07,-0.02,-0.03:11,0.32,-0.37,-0.10:12,-0.11,-0.15,0.02:13,0.04,0.04,0.00:14,0.00,0.09,-0.03:15,0.09,-0.09,0.01", 22, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode22(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,-0.03,0.01:2,-0.04,0.03,0.09:3,0.05,-0.03,-0.11:4,0.01,-0.01,-0.02:5,-0.01,0.02,0.02:6,-0.16,0.11,0.06:7,-0.01,-0.01,0.02:8,0.07,0.00,0.04:9,-0.28,0.72,0.12:10,-0.07,-0.02,-0.03:11,0.32,-0.37,-0.10:12,-0.11,-0.15,0.02:13,0.04,0.04,0.00:14,0.00,0.09,-0.03:15,0.09,-0.09,0.01", 22, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode23(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.03,0.06,-0.04:2,-0.06,-0.01,0.10:3,0.03,-0.01,-0.04:4,0.01,0.12,0.00:5,0.03,-0.12,0.02:6,0.39,-0.26,-0.23:7,-0.05,0.28,-0.02:8,-0.36,-0.17,-0.09:9,0.04,-0.14,0.12:10,-0.09,-0.04,-0.07:11,0.14,-0.24,-0.04:12,-0.10,0.24,-0.12:13,-0.14,0.23,0.05:14,-0.12,-0.20,0.09:15,-0.22,-0.16,-0.09", 23, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode23(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.03,0.06,-0.04:2,-0.06,-0.01,0.10:3,0.03,-0.01,-0.04:4,0.01,0.12,0.00:5,0.03,-0.12,0.02:6,0.39,-0.26,-0.23:7,-0.05,0.28,-0.02:8,-0.36,-0.17,-0.09:9,0.04,-0.14,0.12:10,-0.09,-0.04,-0.07:11,0.14,-0.24,-0.04:12,-0.10,0.24,-0.12:13,-0.14,0.23,0.05:14,-0.12,-0.20,0.09:15,-0.22,-0.16,-0.09", 23, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode24(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.02,0.05,-0.04:2,0.00,0.04,0.02:3,0.01,-0.01,0.00:4,-0.01,0.01,-0.01:5,-0.01,0.00,-0.01:6,-0.05,-0.58,0.62:7,-0.29,-0.20,-0.05:8,-0.05,-0.10,0.10:9,-0.03,-0.12,-0.01:10,0.05,-0.05,-0.08:11,0.01,-0.08,-0.01:12,-0.02,-0.02,0.01:13,0.05,0.02,-0.01:14,-0.04,0.11,-0.07:15,0.23,0.00,0.08", 24, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode24(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.02,0.05,-0.04:2,0.00,0.04,0.02:3,0.01,-0.01,0.00:4,-0.01,0.01,-0.01:5,-0.01,0.00,-0.01:6,-0.05,-0.58,0.62:7,-0.29,-0.20,-0.05:8,-0.05,-0.10,0.10:9,-0.03,-0.12,-0.01:10,0.05,-0.05,-0.08:11,0.01,-0.08,-0.01:12,-0.02,-0.02,0.01:13,0.05,0.02,-0.01:14,-0.04,0.11,-0.07:15,0.23,0.00,0.08", 24, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode25(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.02,-0.02,-0.03:2,-0.04,0.10,0.01:3,0.00,0.00,0.03:4,0.02,0.00,0.00:5,0.01,-0.01,0.00:6,-0.01,0.41,0.07:7,0.19,-0.27,-0.06:8,0.16,-0.20,0.40:9,0.10,-0.31,-0.01:10,0.16,-0.18,-0.39:11,0.05,-0.35,0.01:12,-0.04,0.03,-0.05:13,-0.04,0.05,0.03:14,-0.10,-0.03,0.03:15,-0.04,-0.06,-0.04", 25, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode25(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.02,-0.02,-0.03:2,-0.04,0.10,0.01:3,0.00,0.00,0.03:4,0.02,0.00,0.00:5,0.01,-0.01,0.00:6,-0.01,0.41,0.07:7,0.19,-0.27,-0.06:8,0.16,-0.20,0.40:9,0.10,-0.31,-0.01:10,0.16,-0.18,-0.39:11,0.05,-0.35,0.01:12,-0.04,0.03,-0.05:13,-0.04,0.05,0.03:14,-0.10,-0.03,0.03:15,-0.04,-0.06,-0.04", 25, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode26(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,0.00,0.00:2,0.00,-0.01,0.00:3,0.00,0.00,0.00:4,0.01,-0.06,0.00:5,-0.02,-0.07,0.01:6,0.02,0.11,-0.01:7,-0.01,0.02,0.00:8,0.02,0.03,-0.02:9,-0.01,0.02,0.00:10,-0.01,0.01,0.01:11,0.00,0.00,0.00:12,-0.09,0.34,-0.31:13,-0.16,0.40,0.23:14,0.17,0.37,-0.31:15,0.11,0.40,0.28", 26, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode26(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,0.00,0.00:2,0.00,-0.01,0.00:3,0.00,0.00,0.00:4,0.01,-0.06,0.00:5,-0.02,-0.07,0.01:6,0.02,0.11,-0.01:7,-0.01,0.02,0.00:8,0.02,0.03,-0.02:9,-0.01,0.02,0.00:10,-0.01,0.01,0.01:11,0.00,0.00,0.00:12,-0.09,0.34,-0.31:13,-0.16,0.40,0.23:14,0.17,0.37,-0.31:15,0.11,0.40,0.28", 26, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode27(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,-0.02,-0.02:2,-0.02,0.00,0.01:3,0.02,-0.04,-0.03:4,0.02,-0.04,0.00:5,0.03,0.03,-0.01:6,0.23,0.40,0.44:7,-0.27,0.03,0.00:8,0.11,0.09,-0.06:9,-0.02,-0.02,0.01:10,-0.06,0.08,0.27:11,-0.04,0.27,-0.02:12,-0.11,0.14,-0.18:13,-0.09,0.20,0.12:14,-0.30,-0.12,0.16:15,-0.05,-0.23,-0.16", 27, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode27(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,-0.02,-0.02:2,-0.02,0.00,0.01:3,0.02,-0.04,-0.03:4,0.02,-0.04,0.00:5,0.03,0.03,-0.01:6,0.23,0.40,0.44:7,-0.27,0.03,0.00:8,0.11,0.09,-0.06:9,-0.02,-0.02,0.01:10,-0.06,0.08,0.27:11,-0.04,0.27,-0.02:12,-0.11,0.14,-0.18:13,-0.09,0.20,0.12:14,-0.30,-0.12,0.16:15,-0.05,-0.23,-0.16", 27, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode28(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.02,0.11,-0.05:2,-0.02,-0.06,0.03:3,0.03,-0.04,-0.05:4,0.00,0.01,0.00:5,0.00,-0.01,0.00:6,0.05,-0.02,-0.12:7,0.31,-0.45,-0.12:8,0.01,-0.25,0.51:9,-0.03,0.08,0.06:10,-0.14,0.13,0.38:11,-0.05,0.34,-0.03:12,0.00,-0.01,0.02:13,0.01,-0.02,-0.02:14,0.03,0.02,-0.02:15,-0.02,0.04,0.02", 28, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode28(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.02,0.11,-0.05:2,-0.02,-0.06,0.03:3,0.03,-0.04,-0.05:4,0.00,0.01,0.00:5,0.00,-0.01,0.00:6,0.05,-0.02,-0.12:7,0.31,-0.45,-0.12:8,0.01,-0.25,0.51:9,-0.03,0.08,0.06:10,-0.14,0.13,0.38:11,-0.05,0.34,-0.03:12,0.00,-0.01,0.02:13,0.01,-0.02,-0.02:14,0.03,0.02,-0.02:15,-0.02,0.04,0.02", 28, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode29(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,-0.04,-0.01:2,-0.03,0.04,0.01:3,0.02,-0.04,-0.02:4,-0.01,0.15,-0.01:5,-0.01,-0.14,0.00:6,0.25,0.39,0.21:7,-0.17,0.08,0.02:8,0.06,0.06,-0.08:9,0.02,-0.08,0.01:10,-0.04,0.01,0.12:11,-0.04,0.14,-0.02:12,0.03,-0.28,0.32:13,0.13,-0.33,-0.26:14,-0.01,0.25,-0.25:15,0.04,0.25,0.22", 29, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode29(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,-0.04,-0.01:2,-0.03,0.04,0.01:3,0.02,-0.04,-0.02:4,-0.01,0.15,-0.01:5,-0.01,-0.14,0.00:6,0.25,0.39,0.21:7,-0.17,0.08,0.02:8,0.06,0.06,-0.08:9,0.02,-0.08,0.01:10,-0.04,0.01,0.12:11,-0.04,0.14,-0.02:12,0.03,-0.28,0.32:13,0.13,-0.33,-0.26:14,-0.01,0.25,-0.25:15,0.04,0.25,0.22", 29, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode30(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.02,-0.10,0.03:2,-0.08,0.25,0.03:3,0.09,-0.15,-0.07:4,0.01,-0.02,0.00:5,-0.01,0.02,0.01:6,-0.48,-0.26,-0.26:7,0.11,0.20,0.06:8,-0.05,-0.10,-0.08:9,0.11,-0.34,0.01:10,-0.01,-0.01,0.31:11,-0.06,0.41,-0.08:12,-0.02,0.04,-0.06:13,-0.05,0.04,0.04:14,0.15,-0.04,0.01:15,0.03,0.00,0.00", 30, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode30(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.02,-0.10,0.03:2,-0.08,0.25,0.03:3,0.09,-0.15,-0.07:4,0.01,-0.02,0.00:5,-0.01,0.02,0.01:6,-0.48,-0.26,-0.26:7,0.11,0.20,0.06:8,-0.05,-0.10,-0.08:9,0.11,-0.34,0.01:10,-0.01,-0.01,0.31:11,-0.06,0.41,-0.08:12,-0.02,0.04,-0.06:13,-0.05,0.04,0.04:14,0.15,-0.04,0.01:15,0.03,0.00,0.00", 30, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode31(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.02,0.04,-0.05:2,0.00,0.00,0.00:3,0.00,0.00,0.00:4,0.00,0.00,0.00:5,0.00,0.00,0.00:6,0.00,0.00,-0.01:7,0.03,-0.09,0.85:8,0.25,-0.36,-0.27:9,0.00,0.00,0.01:10,0.00,-0.03,0.01:11,0.00,0.00,-0.05:12,0.00,0.00,0.00:13,0.00,0.00,0.00:14,0.00,0.00,0.00:15,0.00,0.00,-0.01", 31, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode31(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.02,0.04,-0.05:2,0.00,0.00,0.00:3,0.00,0.00,0.00:4,0.00,0.00,0.00:5,0.00,0.00,0.00:6,0.00,0.00,-0.01:7,0.03,-0.09,0.85:8,0.25,-0.36,-0.27:9,0.00,0.00,0.01:10,0.00,-0.03,0.01:11,0.00,0.00,-0.05:12,0.00,0.00,0.00:13,0.00,0.00,0.00:14,0.00,0.00,0.00:15,0.00,0.00,-0.01", 31, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode32(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,0.00,0.00:2,0.00,0.00,0.00:3,0.00,0.00,0.00:4,0.00,-0.01,0.00:5,-0.03,-0.06,0.00:6,-0.01,0.00,0.00:7,0.00,0.00,0.00:8,0.00,0.01,0.00:9,0.00,0.00,-0.01:10,0.00,-0.04,0.02:11,0.01,0.00,-0.05:12,-0.05,0.07,0.11:13,-0.01,0.06,-0.12:14,0.13,0.37,0.60:15,0.21,0.27,-0.57", 32, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode32(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,0.00,0.00:2,0.00,0.00,0.00:3,0.00,0.00,0.00:4,0.00,-0.01,0.00:5,-0.03,-0.06,0.00:6,-0.01,0.00,0.00:7,0.00,0.00,0.00:8,0.00,0.01,0.00:9,0.00,0.00,-0.01:10,0.00,-0.04,0.02:11,0.01,0.00,-0.05:12,-0.05,0.07,0.11:13,-0.01,0.06,-0.12:14,0.13,0.37,0.60:15,0.21,0.27,-0.57", 32, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode33(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,0.01,0.01:2,0.01,0.01,-0.04:3,0.01,-0.04,-0.03:4,0.00,0.01,0.00:5,0.00,-0.01,0.00:6,0.00,0.00,0.00:7,0.00,0.00,-0.02:8,0.07,-0.09,-0.06:9,-0.12,-0.06,0.44:10,-0.03,0.53,-0.24:11,-0.08,-0.04,0.62:12,0.05,-0.07,-0.10:13,0.01,-0.04,0.09:14,0.01,0.04,0.06:15,0.02,0.03,-0.05", 33, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode33(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,0.01,0.01:2,0.01,0.01,-0.04:3,0.01,-0.04,-0.03:4,0.00,0.01,0.00:5,0.00,-0.01,0.00:6,0.00,0.00,0.00:7,0.00,0.00,-0.02:8,0.07,-0.09,-0.06:9,-0.12,-0.06,0.44:10,-0.03,0.53,-0.24:11,-0.08,-0.04,0.62:12,0.05,-0.07,-0.10:13,0.01,-0.04,0.09:14,0.01,0.04,0.06:15,0.02,0.03,-0.05", 33, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode34(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,-0.01,0.01,0.02:2,0.02,0.01,-0.07:3,-0.01,0.02,0.03:4,0.00,-0.01,0.00:5,0.00,0.00,0.00:6,0.00,0.00,0.00:7,-0.01,0.02,-0.14:8,0.08,-0.12,-0.08:9,-0.23,-0.11,0.79:10,0.01,-0.18,0.08:11,0.06,0.02,-0.43:12,-0.04,0.06,0.08:13,-0.01,0.03,-0.08:14,-0.01,-0.02,-0.03:15,-0.01,-0.01,0.02", 34, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode34(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,-0.01,0.01,0.02:2,0.02,0.01,-0.07:3,-0.01,0.02,0.03:4,0.00,-0.01,0.00:5,0.00,0.00,0.00:6,0.00,0.00,0.00:7,-0.01,0.02,-0.14:8,0.08,-0.12,-0.08:9,-0.23,-0.11,0.79:10,0.01,-0.18,0.08:11,0.06,0.02,-0.43:12,-0.04,0.06,0.08:13,-0.01,0.03,-0.08:14,-0.01,-0.02,-0.03:15,-0.01,-0.01,0.02", 34, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode35(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,0.00,0.00:2,0.00,0.00,0.00:3,0.00,0.01,0.01:4,-0.03,0.06,-0.01:5,-0.01,-0.01,0.00:6,0.01,0.00,0.00:7,0.00,0.00,-0.01:8,0.00,0.00,0.00:9,-0.01,0.00,0.04:10,0.01,-0.14,0.06:11,0.02,0.01,-0.17:12,0.24,-0.36,-0.53:13,0.06,-0.28,0.61:14,0.02,0.06,0.10:15,0.04,0.05,-0.10", 35, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode35(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,0.00,0.00:2,0.00,0.00,0.00:3,0.00,0.01,0.01:4,-0.03,0.06,-0.01:5,-0.01,-0.01,0.00:6,0.01,0.00,0.00:7,0.00,0.00,-0.01:8,0.00,0.00,0.00:9,-0.01,0.00,0.04:10,0.01,-0.14,0.06:11,0.02,0.01,-0.17:12,0.24,-0.36,-0.53:13,0.06,-0.28,0.61:14,0.02,0.06,0.10:15,0.04,0.05,-0.10", 35, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode36(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.03,-0.05,-0.07:2,0.01,0.00,-0.02:3,0.00,0.00,0.01:4,0.00,0.00,0.00:5,0.00,0.00,0.00:6,0.00,0.00,-0.01:7,0.03,-0.06,0.48:8,-0.41,0.59,0.41:9,-0.07,-0.04,0.23:10,0.00,0.06,-0.02:11,0.00,0.00,-0.04:12,0.00,0.00,0.00:13,0.00,0.00,0.01:14,0.00,-0.01,-0.02:15,0.01,0.01,-0.02", 36, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode36(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.03,-0.05,-0.07:2,0.01,0.00,-0.02:3,0.00,0.00,0.01:4,0.00,0.00,0.00:5,0.00,0.00,0.00:6,0.00,0.00,-0.01:7,0.03,-0.06,0.48:8,-0.41,0.59,0.41:9,-0.07,-0.04,0.23:10,0.00,0.06,-0.02:11,0.00,0.00,-0.04:12,0.00,0.00,0.00:13,0.00,0.00,0.01:14,0.00,-0.01,-0.02:15,0.01,0.01,-0.02", 36, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode37(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,0.00,0.00:2,0.00,0.00,0.00:3,0.00,0.01,-0.01:4,-0.01,0.00,0.03:5,0.01,0.00,-0.09:6,0.00,0.00,0.00:7,0.00,0.00,0.02:8,-0.01,0.02,0.01:9,-0.01,0.00,0.02:10,0.00,-0.07,0.03:11,0.00,0.00,0.04:12,0.09,-0.13,-0.19:13,-0.03,0.11,-0.23:14,0.12,0.33,0.52:15,-0.23,-0.29,0.57", 37, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode37(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,0.00,0.00:2,0.00,0.00,0.00:3,0.00,0.01,-0.01:4,-0.01,0.00,0.03:5,0.01,0.00,-0.09:6,0.00,0.00,0.00:7,0.00,0.00,0.02:8,-0.01,0.02,0.01:9,-0.01,0.00,0.02:10,0.00,-0.07,0.03:11,0.00,0.00,0.04:12,0.09,-0.13,-0.19:13,-0.03,0.11,-0.23:14,0.12,0.33,0.52:15,-0.23,-0.29,0.57", 37, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode38(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,0.00,0.00:2,0.00,0.00,0.01:3,0.00,-0.06,0.07:4,0.00,0.00,-0.02:5,0.00,0.00,-0.02:6,0.00,0.00,0.00:7,0.00,0.00,-0.02:8,0.01,-0.02,-0.01:9,0.04,0.02,-0.13:10,-0.04,0.69,-0.29:11,0.08,0.02,-0.59:12,-0.04,0.06,0.08:13,0.01,-0.06,0.12:14,0.02,0.06,0.09:15,-0.04,-0.05,0.09", 38, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode38(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,0.00,0.00:2,0.00,0.00,0.01:3,0.00,-0.06,0.07:4,0.00,0.00,-0.02:5,0.00,0.00,-0.02:6,0.00,0.00,0.00:7,0.00,0.00,-0.02:8,0.01,-0.02,-0.01:9,0.04,0.02,-0.13:10,-0.04,0.69,-0.29:11,0.08,0.02,-0.59:12,-0.04,0.06,0.08:13,0.01,-0.06,0.12:14,0.02,0.06,0.09:15,-0.04,-0.05,0.09", 38, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewVibrationalMode39(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doViewVibrationalMode("1,0.00,0.00,0.00:2,0.00,0.00,0.00:3,0.00,0.01,-0.02:4,0.01,-0.01,-0.09:5,0.00,0.00,-0.03:6,0.00,0.00,0.00:7,0.00,0.00,0.01:8,0.00,0.01,0.00:9,-0.01,0.00,0.03:10,0.01,-0.14,0.06:11,-0.02,0.00,0.15:12,-0.23,0.35,0.48:13,0.06,-0.28,0.58:14,0.04,0.12,0.19:15,-0.08,-0.10,0.20", 39, freq, form.VibModeScaleFactor.value * 1.0);
+			}
+			function AnimateVibrationalMode39(form, freq)
+			{
+				if (verifyDouble(form.VibModeScaleFactor.value, 'Normal Mode Amplitude'))
+					doAnimateVibrationalMode("1,0.00,0.00,0.00:2,0.00,0.00,0.00:3,0.00,0.01,-0.02:4,0.01,-0.01,-0.09:5,0.00,0.00,-0.03:6,0.00,0.00,0.00:7,0.00,0.00,0.01:8,0.00,0.01,0.00:9,-0.01,0.00,0.03:10,0.01,-0.14,0.06:11,-0.02,0.00,0.15:12,-0.23,0.35,0.48:13,0.06,-0.28,0.58:14,0.04,0.12,0.19:15,-0.08,-0.10,0.20", 39, freq, form.VibModeScaleFactor.value * 1.0, Math.round(form.VibModeAnimationSpeed.value));
+			}
+		</SCRIPT>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">Server</TD>
+						<TD VALIGN="TOP"> (0)</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD VALIGN="TOP">CPU time</TD>
+						<TD VALIGN="TOP">125.6 sec</TD>
+					</TR>
+					
+				</TABLE>
+				
+				</DIV>
+
+	<H3>Rotational Constants</H3>
+	<DIV ID='rotational_constants'>
+	
+				<TABLE CLASS="calculated_quantity">
+					<TR CLASS="header">
+						<TD><B>Constant</B></TD>
+						<TD><B>Frequency (GHz)</B></TD>
+						<TD><B>Frequency (cm<sup>-1</sup>)</B></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>a</TD>
+						<TD>6.63584</TD>
+						<TD>0.22134779655</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>b</TD>
+						<TD>4.05842</TD>
+						<TD>0.13537431952</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>c</TD>
+						<TD>2.84595</TD>
+						<TD>0.09493067367</TD>
+					</TR>									
+				</TABLE>
+			</DIV>
+	<H3>Partial Charges</H3>
+	<DIV ID='partial_charges'>
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewPartialCharge_mulliken()
+			{
+				doViewPartialCharge("1,C,-0.458717:2,C,-0.023573:3,C,-0.340786:4,C,-0.271429:5,C,-0.406540:6,H,0.160366:7,H,0.162491:8,H,0.148803:9,H,0.122585:10,H,0.143017:11,H,0.149585:12,H,0.154562:13,H,0.151315:14,H,0.157478:15,H,0.150842");
+			}
+			$(function() {
+  				$("#partial_charge_table").tablesorter();
+			});
+		</SCRIPT>
+				<TABLE ID="partial_charge_table" CLASS="tablesorter calculated_quantity">
+					<THEAD>
+					<TR CLASS="header">
+						<TH><B>Atom</B></TH>
+						<TH><B>Symbol</B></TH>
+						<TH><B>Charge</B></TH>
+						<TH data-sorter="false"><A HREF="javascript:ViewPartialCharge_mulliken()"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TH>
+					</TR>
+					</THEAD>
+					<TBODY>
+					<TR CLASS="job_entry">
+						<TD>1</TD>
+						<TD>C</TD>
+						<TD>-0.458717</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>2</TD>
+						<TD>C</TD>
+						<TD>-0.023573</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>3</TD>
+						<TD>C</TD>
+						<TD>-0.340786</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>4</TD>
+						<TD>C</TD>
+						<TD>-0.271429</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>5</TD>
+						<TD>C</TD>
+						<TD>-0.406540</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>6</TD>
+						<TD>H</TD>
+						<TD>0.160366</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>7</TD>
+						<TD>H</TD>
+						<TD>0.162491</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>8</TD>
+						<TD>H</TD>
+						<TD>0.148803</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>9</TD>
+						<TD>H</TD>
+						<TD>0.122585</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>10</TD>
+						<TD>H</TD>
+						<TD>0.143017</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>11</TD>
+						<TD>H</TD>
+						<TD>0.149585</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>12</TD>
+						<TD>H</TD>
+						<TD>0.154562</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>13</TD>
+						<TD>H</TD>
+						<TD>0.151315</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>14</TD>
+						<TD>H</TD>
+						<TD>0.157478</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>15</TD>
+						<TD>H</TD>
+						<TD>0.150842</TD>
+						<TD>&nbsp;</TD>
+					</TR>
+				</TBODY>
+				</TABLE>
+		</DIV>
+	<H3>Vibrational Modes</H3>
+	<DIV ID='vibrational_modes'>
+	
+		<SCRIPT LANGUAGE="JavaScript">
+			function ViewIRSpectrum(form)
+			{
+				if (verifyDouble(form.IRPeakWidth.value, 'Peak Width'))
+					doViewIRSpectrum(form.ir_spectrum_string.value, form.IRPeakWidth.value * 1.0);
+			}
+			function ViewRamanSpectrum(form)
+			{
+				if (verifyDouble(form.IRPeakWidth.value, 'Peak Width'))
+					doViewRamanSpectrum(form.raman_spectrum_string.value, form.IRPeakWidth.value * 1.0);
+			}
+			function ViewVCDSpectrum(form)
+			{
+				if (verifyDouble(form.IRPeakWidth.value, 'Peak Width'))
+					doViewVCDSpectrum(form.vcd_spectrum_string.value, form.IRPeakWidth.value * 1.0);
+			}
+			$(function() {
+  				$("#vibrational_modes_table").tablesorter({
+  					widgets: ["filter"],
+  					widgetOptions : {
+      					filter_reset : '#reset_vibrational_modes_filter'
+      				}
+				})
+			});
+		</SCRIPT>
+		<INPUT TYPE="hidden" NAME="ir_spectrum_string" VALUE="1,A,-1142.684928,2.7626:2,A,153.311904,0.5508:3,A,309.303456,4.1728:4,A,341.4048,0.9047:5,A,417.594816,1.0676:6,A,430.303584,0.4615:7,A,506.143776,6.5577:8,A,542.018592,4.1369:9,A,699.957696,6.4463:10,A,747.942048,31.9340:11,A,839.894208,0.8432:12,A,910.383936,24.7349:13,A,923.397984,4.1300:14,A,948.585888,12.7835:15,A,980.142144,21.0534:16,A,993.962496,7.7656:17,A,1001.190144,0.1085:18,A,1033.954944,5.0882:19,A,1105.212864,2.7955:20,A,1208.033664,0.1625:21,A,1214.354304,1.6666:22,A,1249.425888,0.8348:23,A,1276.887264,8.2445:24,A,1373.984928,12.0784:25,A,1396.973952,0.7848:26,A,1425.92448,2.5809:27,A,1472.734368,2.1650:28,A,1480.288032,2.9110:29,A,1514.778816,2.2365:30,A,1568.657376,10.3780:31,A,2979.93984,15.6790:32,A,3003.749472,12.2780:33,A,3015.860736,13.7691:34,A,3020.943456,9.2316:35,A,3032.812128,9.9777:36,A,3055.783584,21.2621:37,A,3074.557344,7.1021:38,A,3090.065952,11.5093:39,A,3108.099744,26.9508">
+		<INPUT TYPE="hidden" NAME="raman_spectrum_string" VALUE="1,A,-1142.684928,:2,A,153.311904,:3,A,309.303456,:4,A,341.4048,:5,A,417.594816,:6,A,430.303584,:7,A,506.143776,:8,A,542.018592,:9,A,699.957696,:10,A,747.942048,:11,A,839.894208,:12,A,910.383936,:13,A,923.397984,:14,A,948.585888,:15,A,980.142144,:16,A,993.962496,:17,A,1001.190144,:18,A,1033.954944,:19,A,1105.212864,:20,A,1208.033664,:21,A,1214.354304,:22,A,1249.425888,:23,A,1276.887264,:24,A,1373.984928,:25,A,1396.973952,:26,A,1425.92448,:27,A,1472.734368,:28,A,1480.288032,:29,A,1514.778816,:30,A,1568.657376,:31,A,2979.93984,:32,A,3003.749472,:33,A,3015.860736,:34,A,3020.943456,:35,A,3032.812128,:36,A,3055.783584,:37,A,3074.557344,:38,A,3090.065952,:39,A,3108.099744,">
+		<INPUT TYPE="hidden" NAME="vcd_spectrum_string" VALUE="1,A,-1142.684928,:2,A,153.311904,:3,A,309.303456,:4,A,341.4048,:5,A,417.594816,:6,A,430.303584,:7,A,506.143776,:8,A,542.018592,:9,A,699.957696,:10,A,747.942048,:11,A,839.894208,:12,A,910.383936,:13,A,923.397984,:14,A,948.585888,:15,A,980.142144,:16,A,993.962496,:17,A,1001.190144,:18,A,1033.954944,:19,A,1105.212864,:20,A,1208.033664,:21,A,1214.354304,:22,A,1249.425888,:23,A,1276.887264,:24,A,1373.984928,:25,A,1396.973952,:26,A,1425.92448,:27,A,1472.734368,:28,A,1480.288032,:29,A,1514.778816,:30,A,1568.657376,:31,A,2979.93984,:32,A,3003.749472,:33,A,3015.860736,:34,A,3020.943456,:35,A,3032.812128,:36,A,3055.783584,:37,A,3074.557344,:38,A,3090.065952,:39,A,3108.099744,">
+				<TABLE ID="vibrational_modes_table" CLASS="tablesorter calculated_quantity" STYLE="width: 600px">
+					<THEAD>
+					<TR CLASS="header">
+						<TH COLSPAN=4 data-sorter="false" data-filter="false"></TH>
+						
+						
+						<TH COLSPAN=2 data-sorter="false" data-filter="false"><button type="button" id="reset_vibrational_modes_filter">Show all</button></TH>
+					</TR>					
+					<TR CLASS="header">
+						<TH><B>Mode</B></TH>
+						<TH><B>Symmetry</B></TH>
+						<TH><B>Frequency (cm<sup>-1</sup>)</B></TH>
+						<TH><B>IR Intensity</B></TH>
+						
+						
+						<TH COLSPAN=2 data-sorter="false" data-filter="false"><B>Actions</B></TH>
+					</TH>
+					</THEAD>
+					<TBODY>
+					<TR CLASS="job_entry">
+						<TD>1</TD>
+						<TD>A</TD>
+						<TD>-1142.68 (-1190.2968)</TD>
+						<TD>2.7626</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode1(document.form,-1142.68)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode1(document.form,-1142.68)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>2</TD>
+						<TD>A</TD>
+						<TD>153.31 (159.6999)</TD>
+						<TD>0.5508</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode2(document.form,153.31)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode2(document.form,153.31)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>3</TD>
+						<TD>A</TD>
+						<TD>309.30 (322.1911)</TD>
+						<TD>4.1728</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode3(document.form,309.30)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode3(document.form,309.30)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>4</TD>
+						<TD>A</TD>
+						<TD>341.40 (355.6300)</TD>
+						<TD>0.9047</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode4(document.form,341.40)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode4(document.form,341.40)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>5</TD>
+						<TD>A</TD>
+						<TD>417.59 (434.9946)</TD>
+						<TD>1.0676</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode5(document.form,417.59)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode5(document.form,417.59)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>6</TD>
+						<TD>A</TD>
+						<TD>430.30 (448.2329)</TD>
+						<TD>0.4615</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode6(document.form,430.30)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode6(document.form,430.30)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>7</TD>
+						<TD>A</TD>
+						<TD>506.14 (527.2331)</TD>
+						<TD>6.5577</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode7(document.form,506.14)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode7(document.form,506.14)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>8</TD>
+						<TD>A</TD>
+						<TD>542.02 (564.6027)</TD>
+						<TD>4.1369</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode8(document.form,542.02)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode8(document.form,542.02)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>9</TD>
+						<TD>A</TD>
+						<TD>699.96 (729.1226)</TD>
+						<TD>6.4463</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode9(document.form,699.96)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode9(document.form,699.96)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>10</TD>
+						<TD>A</TD>
+						<TD>747.94 (779.1063)</TD>
+						<TD>31.9340</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode10(document.form,747.94)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode10(document.form,747.94)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>11</TD>
+						<TD>A</TD>
+						<TD>839.89 (874.8898)</TD>
+						<TD>0.8432</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode11(document.form,839.89)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode11(document.form,839.89)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>12</TD>
+						<TD>A</TD>
+						<TD>910.38 (948.3166)</TD>
+						<TD>24.7349</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode12(document.form,910.38)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode12(document.form,910.38)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>13</TD>
+						<TD>A</TD>
+						<TD>923.40 (961.8729)</TD>
+						<TD>4.1300</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode13(document.form,923.40)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode13(document.form,923.40)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>14</TD>
+						<TD>A</TD>
+						<TD>948.59 (988.1103)</TD>
+						<TD>12.7835</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode14(document.form,948.59)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode14(document.form,948.59)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>15</TD>
+						<TD>A</TD>
+						<TD>980.14 (1020.9814)</TD>
+						<TD>21.0534</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode15(document.form,980.14)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode15(document.form,980.14)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>16</TD>
+						<TD>A</TD>
+						<TD>993.96 (1035.3776)</TD>
+						<TD>7.7656</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode16(document.form,993.96)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode16(document.form,993.96)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>17</TD>
+						<TD>A</TD>
+						<TD>1001.19 (1042.9064)</TD>
+						<TD>0.1085</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode17(document.form,1001.19)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode17(document.form,1001.19)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>18</TD>
+						<TD>A</TD>
+						<TD>1033.95 (1077.0364)</TD>
+						<TD>5.0882</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode18(document.form,1033.95)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode18(document.form,1033.95)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>19</TD>
+						<TD>A</TD>
+						<TD>1105.21 (1151.2634)</TD>
+						<TD>2.7955</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode19(document.form,1105.21)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode19(document.form,1105.21)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>20</TD>
+						<TD>A</TD>
+						<TD>1208.03 (1258.3684)</TD>
+						<TD>0.1625</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode20(document.form,1208.03)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode20(document.form,1208.03)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>21</TD>
+						<TD>A</TD>
+						<TD>1214.35 (1264.9524)</TD>
+						<TD>1.6666</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode21(document.form,1214.35)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode21(document.form,1214.35)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>22</TD>
+						<TD>A</TD>
+						<TD>1249.43 (1301.4853)</TD>
+						<TD>0.8348</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode22(document.form,1249.43)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode22(document.form,1249.43)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>23</TD>
+						<TD>A</TD>
+						<TD>1276.89 (1330.0909)</TD>
+						<TD>8.2445</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode23(document.form,1276.89)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode23(document.form,1276.89)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>24</TD>
+						<TD>A</TD>
+						<TD>1373.98 (1431.2343)</TD>
+						<TD>12.0784</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode24(document.form,1373.98)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode24(document.form,1373.98)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>25</TD>
+						<TD>A</TD>
+						<TD>1396.97 (1455.1812)</TD>
+						<TD>0.7848</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode25(document.form,1396.97)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode25(document.form,1396.97)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>26</TD>
+						<TD>A</TD>
+						<TD>1425.92 (1485.3380)</TD>
+						<TD>2.5809</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode26(document.form,1425.92)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode26(document.form,1425.92)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>27</TD>
+						<TD>A</TD>
+						<TD>1472.73 (1534.0983)</TD>
+						<TD>2.1650</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode27(document.form,1472.73)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode27(document.form,1472.73)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>28</TD>
+						<TD>A</TD>
+						<TD>1480.29 (1541.9667)</TD>
+						<TD>2.9110</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode28(document.form,1480.29)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode28(document.form,1480.29)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>29</TD>
+						<TD>A</TD>
+						<TD>1514.78 (1577.8946)</TD>
+						<TD>2.2365</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode29(document.form,1514.78)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode29(document.form,1514.78)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>30</TD>
+						<TD>A</TD>
+						<TD>1568.66 (1634.0181)</TD>
+						<TD>10.3780</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode30(document.form,1568.66)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode30(document.form,1568.66)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>31</TD>
+						<TD>A</TD>
+						<TD>2979.94 (3104.1040)</TD>
+						<TD>15.6790</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode31(document.form,2979.94)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode31(document.form,2979.94)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>32</TD>
+						<TD>A</TD>
+						<TD>3003.75 (3128.9057)</TD>
+						<TD>12.2780</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode32(document.form,3003.75)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode32(document.form,3003.75)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>33</TD>
+						<TD>A</TD>
+						<TD>3015.86 (3141.5216)</TD>
+						<TD>13.7691</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode33(document.form,3015.86)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode33(document.form,3015.86)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>34</TD>
+						<TD>A</TD>
+						<TD>3020.94 (3146.8161)</TD>
+						<TD>9.2316</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode34(document.form,3020.94)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode34(document.form,3020.94)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>35</TD>
+						<TD>A</TD>
+						<TD>3032.81 (3159.1793)</TD>
+						<TD>9.9777</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode35(document.form,3032.81)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode35(document.form,3032.81)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>36</TD>
+						<TD>A</TD>
+						<TD>3055.78 (3183.1079)</TD>
+						<TD>21.2621</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode36(document.form,3055.78)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode36(document.form,3055.78)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>37</TD>
+						<TD>A</TD>
+						<TD>3074.56 (3202.6639)</TD>
+						<TD>7.1021</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode37(document.form,3074.56)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode37(document.form,3074.56)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>38</TD>
+						<TD>A</TD>
+						<TD>3090.07 (3218.8187)</TD>
+						<TD>11.5093</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode38(document.form,3090.07)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode38(document.form,3090.07)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD>39</TD>
+						<TD>A</TD>
+						<TD>3108.10 (3237.6039)</TD>
+						<TD>26.9508</TD>
+						
+						
+						<TD><A HREF="javascript:ViewVibrationalMode39(document.form,3108.10)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD><A HREF="javascript:AnimateVibrationalMode39(document.form,3108.10)"><SPAN CLASS="popup" TITLE="Animate"><IMG SRC="./images/animate.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					</TBODY>
+					<TFOOT>
+					<TR CLASS="job_entry">
+						<TD COLSPAN=4>Frequency Scale Factor</TD>
+						
+						
+						<TD COLSPAN=2><INPUT TYPE="text" NAME="VibFreqScaleFactor" SIZE=5 VALUE="0.96"><A HREF="javascript:RescaleFrequencies(document.form)"><SPAN CLASS="popup" TITLE="Rescale frequencies"><IMG SRC="./images/edit.gif" BORDER=0></SPAN></A></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD COLSPAN=4>Normal Mode Amplitude</TD>
+						
+						
+						<TD COLSPAN=2><INPUT TYPE="text" NAME="VibModeScaleFactor" SIZE=3 VALUE="1.0"></TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD COLSPAN=4>Animation Speed</TD>
+						
+						
+						<TD COLSPAN=2><INPUT TYPE="text" NAME="VibModeAnimationSpeed" SIZE=3 VALUE="50"></TD>
+					</TR>					
+					<TR CLASS="job_entry">
+						<TD COLSPAN=4>IR Spectrum</TD>
+						
+						
+						<TD><A HREF="javascript:ViewIRSpectrum(document.form)"><SPAN CLASS="popup" TITLE="View"><IMG SRC="./images/view.gif" BORDER=0></SPAN></A></TD>
+						<TD>&nbsp;</TD>
+					</TR>
+					<TR CLASS="job_entry">
+						<TD COLSPAN=4>Peak Width (cm<sup>-1</sup>)</TD>
+						
+						
+						<TD COLSPAN=2><INPUT TYPE="text" NAME="IRPeakWidth" SIZE=3 VALUE="40"></TD>
+					</TR>
+				</TFOOT>
+				</TABLE>
+			</DIV>
+	<H3>Quote</H3>
+	<DIV ID='quote'>
+	 THERE ARE TWO THINGS THAT EVERYBODY THINKS THEY CAN DO BETTER THAN ANYONE ELSE - PUNCH THE FIRE, AND EDIT A DAILY PAPER. -- UNCLE ESEK, "CENTURY MAGAZINE", 1885
+	</DIV>
+				
+			</DIV>
+			</SPAN>
+
+
+			</FORM>
+				
+		<SCRIPT LANGUAGE="JavaScript">
+			CheckNotesArea();
+			
+			<!-- Overloaded Javascript functions -->
+			function DownloadCoordinateScan1D() {
+				window.open('./4380/scan4380.csv');
+			}
+			function DownloadCoordinateScan2D() {
+				window.open('./4380/scan4380.csv');
+			}
+			function DownloadGeometrySequenceEnergies() {
+				window.open('./4380/sequence_energies4380.csv');
+			}
+			function SaveMolecularOrbital(mo) {
+				window.open('./4380/job4380_mo1.mo');
+			}
+			function SaveSurface(type) {
+				window.open('./4380/job4380_mo1.mo');
+			}
+			function SaveNBO(mo_index,type) {
+				window.open('./4380/job4380_' + type + '1.mo');
+			}
+			function doViewMolecularOrbital(jobNumber, mo_index) {
+				document.getElementById("moledit-panel").setAttribute("orbitalSrc", "./4380/job4380_mo1.mo");
+				document.moledit.setWavefunction(jobNumber, "mo", mo_index);
+				DisplayApplet(0);
+			}
+			function doViewSurface(jobNumber, type) {
+				document.getElementById("moledit-panel").setAttribute("orbitalSrc", "./4380/job4380_mo1.mo");
+				document.moledit.setWavefunction(jobNumber, type, 0);
+				DisplayApplet(0);
+			}
+			function doViewNBO(jobNumber, type, mo_index) {
+				document.getElementById("moledit-panel").setAttribute("orbitalSrc", "./4380/job4380_" + type + "1.mo");
+				document.moledit.setWavefunction(jobNumber, type, mo_index);
+				DisplayApplet(0);
+			}
+		</SCRIPT>
+
+	</BODY>
+</HTML>
