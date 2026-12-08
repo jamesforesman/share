@@ -1,0 +1,1216 @@
+ Entering Gaussian System, Link 0=g16
+ Input=aza-claisen-freq.gjf
+ Output=aza-claisen-freq.log
+ Initial command:
+ /home/foresman/g16/l1.exe "/home/foresman/tmp/Gau-75657.inp" -scrdir="/home/foresman/tmp/"
+ Default is to use a total of  12 processors:
+                               12 via shared-memory
+                                1 via Linda
+ Entering Link 1 = /home/foresman/g16/l1.exe PID=     75658.
+  
+ Copyright (c) 1988-2019, Gaussian, Inc.  All Rights Reserved.
+  
+ This is part of the Gaussian(R) 16 program.  It is based on
+ the Gaussian(R) 09 system (copyright 2009, Gaussian, Inc.),
+ the Gaussian(R) 03 system (copyright 2003, Gaussian, Inc.),
+ the Gaussian(R) 98 system (copyright 1998, Gaussian, Inc.),
+ the Gaussian(R) 94 system (copyright 1995, Gaussian, Inc.),
+ the Gaussian 92(TM) system (copyright 1992, Gaussian, Inc.),
+ the Gaussian 90(TM) system (copyright 1990, Gaussian, Inc.),
+ the Gaussian 88(TM) system (copyright 1988, Gaussian, Inc.),
+ the Gaussian 86(TM) system (copyright 1986, Carnegie Mellon
+ University), and the Gaussian 82(TM) system (copyright 1983,
+ Carnegie Mellon University). Gaussian is a federally registered
+ trademark of Gaussian, Inc.
+  
+ This software contains proprietary and confidential information,
+ including trade secrets, belonging to Gaussian, Inc.
+  
+ This software is provided under written license and may be
+ used, copied, transmitted, or stored only in accord with that
+ written license.
+  
+ The following legend is applicable only to US Government
+ contracts under FAR:
+  
+                    RESTRICTED RIGHTS LEGEND
+  
+ Use, reproduction and disclosure by the US Government is
+ subject to restrictions as set forth in subparagraphs (a)
+ and (c) of the Commercial Computer Software - Restricted
+ Rights clause in FAR 52.227-19.
+  
+ Gaussian, Inc.
+ 340 Quinnipiac St., Bldg. 40, Wallingford CT 06492
+  
+  
+ ---------------------------------------------------------------
+ Warning -- This program may not be used in any manner that
+ competes with the business of Gaussian, Inc. or will provide
+ assistance to any competitor of Gaussian, Inc.  The licensee
+ of this program is prohibited from giving any competitor of
+ Gaussian, Inc. access to this program.  By using this program,
+ the user acknowledges that Gaussian, Inc. is engaged in the
+ business of creating and licensing software in the field of
+ computational chemistry and represents and warrants to the
+ licensee that it is not a competitor of Gaussian, Inc. and that
+ it will not use this program in any manner prohibited above.
+ ---------------------------------------------------------------
+  
+
+ Cite this work as:
+ Gaussian 16, Revision C.01,
+ M. J. Frisch, G. W. Trucks, H. B. Schlegel, G. E. Scuseria, 
+ M. A. Robb, J. R. Cheeseman, G. Scalmani, V. Barone, 
+ G. A. Petersson, H. Nakatsuji, X. Li, M. Caricato, A. V. Marenich, 
+ J. Bloino, B. G. Janesko, R. Gomperts, B. Mennucci, H. P. Hratchian, 
+ J. V. Ortiz, A. F. Izmaylov, J. L. Sonnenberg, D. Williams-Young, 
+ F. Ding, F. Lipparini, F. Egidi, J. Goings, B. Peng, A. Petrone, 
+ T. Henderson, D. Ranasinghe, V. G. Zakrzewski, J. Gao, N. Rega, 
+ G. Zheng, W. Liang, M. Hada, M. Ehara, K. Toyota, R. Fukuda, 
+ J. Hasegawa, M. Ishida, T. Nakajima, Y. Honda, O. Kitao, H. Nakai, 
+ T. Vreven, K. Throssell, J. A. Montgomery, Jr., J. E. Peralta, 
+ F. Ogliaro, M. J. Bearpark, J. J. Heyd, E. N. Brothers, K. N. Kudin, 
+ V. N. Staroverov, T. A. Keith, R. Kobayashi, J. Normand, 
+ K. Raghavachari, A. P. Rendell, J. C. Burant, S. S. Iyengar, 
+ J. Tomasi, M. Cossi, J. M. Millam, M. Klene, C. Adamo, R. Cammi, 
+ J. W. Ochterski, R. L. Martin, K. Morokuma, O. Farkas, 
+ J. B. Foresman, and D. J. Fox, Gaussian, Inc., Wallingford CT, 2019.
+ 
+ ******************************************
+ Gaussian 16:  ES64L-G16RevC.01  3-Jul-2019
+                 7-Dec-2026 
+ ******************************************
+ %chk=aza-claisen-freq
+ ---------------------
+ # freq b3lyp/6-31g(d)
+ ---------------------
+ 1/10=4,30=1,38=1/1,3;
+ 2/12=2,17=6,18=5,40=1/2;
+ 3/5=1,6=6,7=1,11=2,25=1,30=1,71=2,74=-5,140=1/1,2,3;
+ 4//1;
+ 5/5=2,38=5,98=1/2;
+ 8/6=4,10=90,11=11/1;
+ 11/6=1,8=1,9=11,15=111,16=1/1,2,10;
+ 10/6=1/2;
+ 6/7=2,8=2,9=2,10=2,28=1/1;
+ 7/8=1,10=1,25=1/1,2,3,16;
+ 1/10=4,30=1/3;
+ 99//99;
+ --------------------------------------------------
+ transition structure for aza-Claisen rearrangement
+ --------------------------------------------------
+ Symbolic Z-matrix:
+ Charge =  0 Multiplicity = 1
+ C                     1.12244   1.11453  -0.31021 
+ C                     1.41296  -0.13541   0.22863 
+ N                     0.83134  -1.24373  -0.26832 
+ C                    -1.04688  -1.14845   0.13957 
+ C                    -1.45074   0.13363  -0.27363 
+ C                    -0.92299   1.25972   0.34913 
+ H                     0.84985   1.19079  -1.35616 
+ H                     1.60484   1.99278   0.11166 
+ H                     1.92876  -0.16481   1.19645 
+ H                     1.08648  -2.04812   0.31145 
+ H                    -1.40345  -2.01178  -0.41591 
+ H                    -0.94821  -1.33184   1.20795 
+ H                    -1.82319   0.24107  -1.29156 
+ H                    -0.69053   1.2309    1.41017 
+ H                    -1.16106   2.25328  -0.02421 
+ 
+
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Initialization pass.
+ Trust Radius=3.00D-01 FncErr=1.00D-07 GrdErr=1.00D-07 EigMax=2.50D+02 EigMin=1.00D-04
+ Number of steps in this run=      2 maximum allowed number of steps=      2.
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        1.122442    1.114532   -0.310208
+      2          6           0        1.412963   -0.135412    0.228634
+      3          7           0        0.831342   -1.243731   -0.268321
+      4          6           0       -1.046876   -1.148451    0.139566
+      5          6           0       -1.450744    0.133632   -0.273630
+      6          6           0       -0.922994    1.259721    0.349132
+      7          1           0        0.849847    1.190790   -1.356155
+      8          1           0        1.604836    1.992785    0.111662
+      9          1           0        1.928757   -0.164811    1.196445
+     10          1           0        1.086478   -2.048117    0.311453
+     11          1           0       -1.403446   -2.011778   -0.415913
+     12          1           0       -0.948209   -1.331841    1.207953
+     13          1           0       -1.823195    0.241073   -1.291563
+     14          1           0       -0.690530    1.230902    1.410167
+     15          1           0       -1.161062    2.253277   -0.024206
+ ---------------------------------------------------------------------
+                    Distance matrix (angstroms):
+                    1          2          3          4          5
+     1  C    0.000000
+     2  C    1.391802   0.000000
+     3  N    2.376531   1.346706   0.000000
+     4  C    3.166911   2.661764   1.924358   0.000000
+     5  C    2.754049   2.919840   2.665534   1.406263   0.000000
+     6  C    2.153977   2.723529   3.118688   2.420445   1.390837
+     7  H    1.083573   2.141837   2.666574   3.362557   2.753572
+     8  H    1.087201   2.140028   3.349286   4.110927   3.597425
+     9  H    2.134682   1.097072   2.124601   3.307406   3.697460
+    10  H    3.223369   1.942136   1.023850   2.321669   3.397035
+    11  H    4.020584   3.445047   2.367690   1.086753   2.150643
+    12  H    3.546427   2.822346   2.313860   1.088494   2.143651
+    13  H    3.225331   3.595199   3.209086   2.140462   1.089243
+    14  H    2.502019   2.772637   3.355179   2.720796   2.148743
+    15  H    2.567669   3.520705   4.032162   3.407582   2.153839
+                    6          7          8          9         10
+     6  C    0.000000
+     7  H    2.460837   0.000000
+     8  H    2.642669   1.835128   0.000000
+     9  H    3.298441   3.085040   2.436575   0.000000
+    10  H    3.870554   3.650675   4.078909   2.244880   0.000000
+    11  H    3.393940   4.027136   5.036330   4.136975   2.594244
+    12  H    2.730275   4.021358   4.332785   3.104678   2.335962
+    13  H    2.130700   2.837479   4.097430   4.520185   4.034383
+    14  H    1.086585   3.166530   2.745047   2.975627   3.888045
+    15  H    1.087755   2.635663   2.781458   4.109029   4.864781
+                   11         12         13         14         15
+    11  H    0.000000
+    12  H    1.818378   0.000000
+    13  H    2.453220   3.080136   0.000000
+    14  H    3.789168   2.583590   3.092255   0.000000
+    15  H    4.289858   3.796919   2.468517   1.823206   0.000000
+ Stoichiometry    C5H9N
+ Framework group  C1[X(C5H9N)]
+ Deg. of freedom    39
+ Full point group                 C1      NOp   1
+ Largest Abelian subgroup         C1      NOp   1
+ Largest concise Abelian subgroup C1      NOp   1
+                         Standard orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        1.127921    1.108659   -0.317441
+      2          6           0        1.414750   -0.144133    0.216745
+      3          7           0        0.822993   -1.247904   -0.278360
+      4          6           0       -1.051686   -1.142254    0.143029
+      5          6           0       -1.450775    0.143089   -0.264644
+      6          6           0       -0.911890    1.264687    0.356683
+      7          1           0        0.848392    1.188749   -1.361270
+      8          1           0        1.618545    1.983121    0.102811
+      9          1           0        1.937196   -0.178655    1.180813
+     10          1           0        1.077400   -2.055021    0.297928
+     11          1           0       -1.417347   -2.002261   -0.411689
+     12          1           0       -0.946561   -1.328481    1.210309
+     13          1           0       -1.829771    0.254900   -1.279687
+     14          1           0       -0.672098    1.232243    1.415982
+     15          1           0       -1.146633    2.260434   -0.012905
+ ---------------------------------------------------------------------
+ Rotational constants (GHZ):           4.6782816           3.9492126           2.4310726
+ Standard basis: 6-31G(d) (6D, 7F)
+ There are   108 symmetry adapted cartesian basis functions of A   symmetry.
+ There are   108 symmetry adapted basis functions of A   symmetry.
+   108 basis functions,   204 primitive gaussians,   108 cartesian basis functions
+    23 alpha electrons       23 beta electrons
+       nuclear repulsion energy       230.3500930803 Hartrees.
+ NAtoms=   15 NActive=   15 NUniq=   15 SFac= 1.00D+00 NAtFMM=   60 NAOKFM=F Big=F
+ Integral buffers will be    131072 words long.
+ Raffenetti 2 integral format.
+ Two-electron integral symmetry is turned on.
+ One-electron integrals computed using PRISM.
+ NBasis=   108 RedAO= T EigKep=  4.23D-03  NBF=   108
+ NBsUse=   108 1.00D-06 EigRej= -1.00D+00 NBFU=   108
+ ExpMin= 1.61D-01 ExpMax= 4.17D+03 ExpMxC= 6.27D+02 IAcc=3 IRadAn=         5 AccDes= 0.00D+00
+ Harris functional with IExCor=  402 and IRadAn=       5 diagonalized for initial guess.
+ HarFok:  IExCor=  402 AccDes= 0.00D+00 IRadAn=         5 IDoV= 1 UseB2=F ITyADJ=14
+ ICtDFT=  3500011 ScaDFX=  1.000000  1.000000  1.000000  1.000000
+ FoFCou: FMM=F IPFlag=           0 FMFlag=      100000 FMFlg1=           0
+         NFxFlg=           0 DoJE=T BraDBF=F KetDBF=T FulRan=T
+         wScrn=  0.000000 ICntrl=       500 IOpCl=  0 I1Cent=   200000004 NGrid=           0
+         NMat0=    1 NMatS0=      1 NMatT0=    0 NMatD0=    1 NMtDS0=    0 NMtDT0=    0
+ Petite list used in FoFCou.
+ Requested convergence on RMS density matrix=1.00D-08 within 128 cycles.
+ Requested convergence on MAX density matrix=1.00D-06.
+ Requested convergence on             energy=1.00D-06.
+ No special actions if energy rises.
+ Integral accuracy reduced to 1.0D-05 until final iterations.
+ Initial convergence to 1.0D-05 achieved.  Increase integral accuracy.
+ SCF Done:  E(RB3LYP) =  -250.588061397     A.U. after   14 cycles
+            NFock= 14  Conv=0.40D-08     -V/T= 2.0099
+ DoSCS=F DFT=T ScalE2(SS,OS)=  1.000000  1.000000
+ Range of M.O.s used for correlation:     1   108
+ NBasis=   108 NAE=    23 NBE=    23 NFC=     0 NFV=     0
+ NROrb=    108 NOA=    23 NOB=    23 NVA=    85 NVB=    85
+ Symmetrizing basis deriv contribution to polar:
+ IMax=3 JMax=2 DiffMx= 0.00D+00
+ G2DrvN: will do    16 centers at a time, making    1 passes.
+ Calling FoFCou, ICntrl=  3107 FMM=F I1Cent=   0 AccDes= 0.00D+00.
+ End of G2Drv F.D. properties file   721 does not exist.
+ End of G2Drv F.D. properties file   722 does not exist.
+ End of G2Drv F.D. properties file   788 does not exist.
+          IDoAtm=111111111111111
+          Differentiating once with respect to electric field.
+                with respect to dipole field.
+          Differentiating once with respect to nuclear coordinates.
+ Keep R1 ints in memory in canonical form, NReq=28519401.
+          There are    48 degrees of freedom in the 1st order CPHF.  IDoFFX=6 NUNeed=     3.
+     45 vectors produced by pass  0 Test12= 4.07D-15 2.08D-09 XBig12= 1.06D+02 7.15D+00.
+ AX will form    45 AO Fock derivatives at one time.
+     45 vectors produced by pass  1 Test12= 4.07D-15 2.08D-09 XBig12= 1.25D+01 5.37D-01.
+     45 vectors produced by pass  2 Test12= 4.07D-15 2.08D-09 XBig12= 9.54D-02 5.44D-02.
+     45 vectors produced by pass  3 Test12= 4.07D-15 2.08D-09 XBig12= 1.97D-04 1.99D-03.
+     45 vectors produced by pass  4 Test12= 4.07D-15 2.08D-09 XBig12= 1.48D-07 6.59D-05.
+     22 vectors produced by pass  5 Test12= 4.07D-15 2.08D-09 XBig12= 7.72D-11 1.32D-06.
+      3 vectors produced by pass  6 Test12= 4.07D-15 2.08D-09 XBig12= 4.26D-14 2.91D-08.
+ InvSVY:  IOpt=1 It=  1 EMax= 5.33D-15
+ Solved reduced A of dimension   250 with    48 vectors.
+ Isotropic polarizability for W=    0.000000       64.57 Bohr**3.
+ End of Minotr F.D. properties file   721 does not exist.
+ End of Minotr F.D. properties file   722 does not exist.
+ End of Minotr F.D. properties file   788 does not exist.
+
+ **********************************************************************
+
+            Population analysis using the SCF Density.
+
+ **********************************************************************
+
+ Orbital symmetries:
+       Occupied  (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+       Virtual   (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A)
+ The electronic state is 1-A.
+ Alpha  occ. eigenvalues --  -14.32237 -10.20422 -10.20401 -10.19602 -10.18059
+ Alpha  occ. eigenvalues --  -10.16910  -0.88538  -0.77944  -0.72336  -0.65790
+ Alpha  occ. eigenvalues --   -0.56334  -0.54219  -0.49491  -0.46610  -0.42680
+ Alpha  occ. eigenvalues --   -0.40932  -0.38333  -0.37043  -0.36491  -0.35377
+ Alpha  occ. eigenvalues --   -0.29093  -0.25011  -0.19493
+ Alpha virt. eigenvalues --   -0.00210   0.02038   0.09190   0.10927   0.12482
+ Alpha virt. eigenvalues --    0.13739   0.14471   0.17018   0.18205   0.18760
+ Alpha virt. eigenvalues --    0.19763   0.21886   0.30696   0.32213   0.34695
+ Alpha virt. eigenvalues --    0.35497   0.50546   0.51001   0.53001   0.56012
+ Alpha virt. eigenvalues --    0.57298   0.58085   0.60500   0.64555   0.65273
+ Alpha virt. eigenvalues --    0.66568   0.70137   0.72541   0.75590   0.80320
+ Alpha virt. eigenvalues --    0.83171   0.84023   0.84795   0.86534   0.89254
+ Alpha virt. eigenvalues --    0.90157   0.91436   0.93682   0.95216   0.96608
+ Alpha virt. eigenvalues --    0.98818   1.05188   1.11558   1.14831   1.20306
+ Alpha virt. eigenvalues --    1.23171   1.36625   1.39150   1.42462   1.50950
+ Alpha virt. eigenvalues --    1.52392   1.58851   1.65798   1.72796   1.73945
+ Alpha virt. eigenvalues --    1.77486   1.81796   1.88865   1.91315   2.01724
+ Alpha virt. eigenvalues --    2.02583   2.07329   2.08607   2.17043   2.19448
+ Alpha virt. eigenvalues --    2.21834   2.25528   2.28328   2.29966   2.31275
+ Alpha virt. eigenvalues --    2.41189   2.49214   2.56208   2.57178   2.64447
+ Alpha virt. eigenvalues --    2.77204   2.79687   2.84532   2.88446   3.88866
+ Alpha virt. eigenvalues --    4.18020   4.24198   4.32514   4.38823   4.47707
+          Condensed to atoms (all electrons):
+               1          2          3          4          5          6
+     1  C    5.144429   0.550553  -0.062771  -0.023066  -0.027505   0.107135
+     2  C    0.550553   4.749253   0.456125  -0.036328  -0.036734  -0.019530
+     3  N   -0.062771   0.456125   6.944881   0.106083  -0.048100  -0.018204
+     4  C   -0.023066  -0.036328   0.106083   5.032965   0.547257  -0.042153
+     5  C   -0.027505  -0.036734  -0.048100   0.547257   4.799442   0.562552
+     6  C    0.107135  -0.019530  -0.018204  -0.042153   0.562552   5.068852
+     7  H    0.370257  -0.028068  -0.000406  -0.000503  -0.007270  -0.014138
+     8  H    0.360902  -0.028282   0.003772   0.000503   0.001342  -0.003267
+     9  H   -0.071335   0.363048  -0.054658  -0.000383  -0.000731  -0.002264
+    10  H    0.009660  -0.037718   0.258805  -0.009128   0.003043   0.000986
+    11  H    0.000393   0.001726  -0.014546   0.367245  -0.023880   0.005338
+    12  H    0.000459  -0.003864  -0.023173   0.366927  -0.034254  -0.009449
+    13  H   -0.001408  -0.000219   0.000554  -0.052356   0.379927  -0.051155
+    14  H   -0.015107  -0.005165  -0.000159  -0.008185  -0.035459   0.373400
+    15  H   -0.006494   0.000801   0.000273   0.005307  -0.028416   0.365279
+               7          8          9         10         11         12
+     1  C    0.370257   0.360902  -0.071335   0.009660   0.000393   0.000459
+     2  C   -0.028068  -0.028282   0.363048  -0.037718   0.001726  -0.003864
+     3  N   -0.000406   0.003772  -0.054658   0.258805  -0.014546  -0.023173
+     4  C   -0.000503   0.000503  -0.000383  -0.009128   0.367245   0.366927
+     5  C   -0.007270   0.001342  -0.000731   0.003043  -0.023880  -0.034254
+     6  C   -0.014138  -0.003267  -0.002264   0.000986   0.005338  -0.009449
+     7  H    0.546287  -0.038731   0.006107  -0.000291  -0.000079   0.000078
+     8  H   -0.038731   0.569423  -0.005049  -0.000293  -0.000001  -0.000016
+     9  H    0.006107  -0.005049   0.672652  -0.017408  -0.000099   0.000872
+    10  H   -0.000291  -0.000293  -0.017408   0.502933   0.000108  -0.001142
+    11  H   -0.000079  -0.000001  -0.000099   0.000108   0.555717  -0.042214
+    12  H    0.000078  -0.000016   0.000872  -0.001142  -0.042214   0.585768
+    13  H    0.001669  -0.000012   0.000026  -0.000047  -0.007072   0.005603
+    14  H    0.001531  -0.000755   0.001250  -0.000082  -0.000053   0.005021
+    15  H   -0.001757  -0.000495  -0.000067   0.000002  -0.000189  -0.000114
+              13         14         15
+     1  C   -0.001408  -0.015107  -0.006494
+     2  C   -0.000219  -0.005165   0.000801
+     3  N    0.000554  -0.000159   0.000273
+     4  C   -0.052356  -0.008185   0.005307
+     5  C    0.379927  -0.035459  -0.028416
+     6  C   -0.051155   0.373400   0.365279
+     7  H    0.001669   0.001531  -0.001757
+     8  H   -0.000012  -0.000755  -0.000495
+     9  H    0.000026   0.001250  -0.000067
+    10  H   -0.000047  -0.000082   0.000002
+    11  H   -0.007072  -0.000053  -0.000189
+    12  H    0.005603   0.005021  -0.000114
+    13  H    0.603119   0.005515  -0.007013
+    14  H    0.005515   0.568396  -0.041960
+    15  H   -0.007013  -0.041960   0.562549
+ Mulliken charges:
+               1
+     1  C   -0.336102
+     2  C    0.074402
+     3  N   -0.548477
+     4  C   -0.254184
+     5  C   -0.051216
+     6  C   -0.323383
+     7  H    0.165314
+     8  H    0.140959
+     9  H    0.108037
+    10  H    0.290573
+    11  H    0.157606
+    12  H    0.149498
+    13  H    0.122868
+    14  H    0.151811
+    15  H    0.152293
+ Sum of Mulliken charges =   0.00000
+ Mulliken charges with hydrogens summed into heavy atoms:
+               1
+     1  C   -0.029829
+     2  C    0.182439
+     3  N   -0.257904
+     4  C    0.052920
+     5  C    0.071653
+     6  C   -0.019278
+ APT charges:
+               1
+     1  C   -0.106008
+     2  C    0.105277
+     3  N   -0.275517
+     4  C    0.198494
+     5  C   -0.272150
+     6  C    0.267048
+     7  H    0.007369
+     8  H    0.017873
+     9  H   -0.008583
+    10  H    0.102748
+    11  H   -0.001695
+    12  H   -0.023431
+    13  H    0.017598
+    14  H   -0.029852
+    15  H    0.000828
+ Sum of APT charges =   0.00000
+ APT charges with hydrogens summed into heavy atoms:
+               1
+     1  C   -0.080766
+     2  C    0.096694
+     3  N   -0.172769
+     4  C    0.173369
+     5  C   -0.254552
+     6  C    0.238025
+ Electronic spatial extent (au):  <R**2>=            561.6236
+ Charge=              0.0000 electrons
+ Dipole moment (field-independent basis, Debye):
+    X=             -0.0544    Y=              0.2330    Z=              1.4289  Tot=              1.4488
+ Quadrupole moment (field-independent basis, Debye-Ang):
+   XX=            -39.6095   YY=            -33.8528   ZZ=            -36.9430
+   XY=              0.5670   XZ=              2.9839   YZ=             -2.4909
+ Traceless Quadrupole moment (field-independent basis, Debye-Ang):
+   XX=             -2.8077   YY=              2.9490   ZZ=             -0.1412
+   XY=              0.5670   XZ=              2.9839   YZ=             -2.4909
+ Octapole moment (field-independent basis, Debye-Ang**2):
+  XXX=              5.4115  YYY=             -5.1225  ZZZ=              1.3200  XYY=              0.5222
+  XXY=             -2.0950  XXZ=              0.7881  XZZ=             -1.1143  YZZ=              0.9206
+  YYZ=              3.2121  XYZ=             -1.9809
+ Hexadecapole moment (field-independent basis, Debye-Ang**3):
+ XXXX=           -382.4911 YYYY=           -285.4959 ZZZZ=            -85.4869 XXXY=             -0.7304
+ XXXZ=             11.9320 YYYX=             -4.5481 YYYZ=             -5.7359 ZZZX=              2.7807
+ ZZZY=             -3.5754 XXYY=           -104.5927 XXZZ=            -73.5717 YYZZ=            -67.3335
+ XXYZ=             -1.5686 YYXZ=              6.2913 ZZXY=              0.9389
+ N-N= 2.303500930803D+02 E-N=-1.041430022544D+03  KE= 2.481276498343D+02
+  Exact polarizability:      70.943       1.612      74.306       5.839      -1.664      48.450
+ Approx polarizability:     123.832       0.306     125.555       9.474      -0.194      71.872
+ Calling FoFJK, ICntrl=    100127 FMM=F ISym2X=0 I1Cent= 0 IOpClX= 0 NMat=1 NMatS=1 NMatT=0.
+ Full mass-weighted force constant matrix:
+ Low frequencies --- -543.4904   -4.9917   -4.2245   -0.0008   -0.0008   -0.0003
+ Low frequencies ---    3.3588  160.2701  254.5152
+ ******    1 imaginary frequencies (negative Signs) ****** 
+ Diagonal vibrational polarizability:
+       15.8213151       6.8843658       1.6861623
+ Harmonic frequencies (cm**-1), IR intensities (KM/Mole), Raman scattering
+ activities (A**4/AMU), depolarization ratios for plane and unpolarized
+ incident light, reduced masses (AMU), force constants (mDyne/A),
+ and normal coordinates:
+                      1                      2                      3
+                      A                      A                      A
+ Frequencies --   -543.4904               160.2699               254.5151
+ Red. masses --      9.2697                 2.6079                 6.8172
+ Frc consts  --      1.6132                 0.0395                 0.2602
+ IR Inten    --     16.3766                 1.3824                20.7913
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6     0.41  -0.07  -0.10    -0.09  -0.01  -0.14    -0.33   0.04   0.17
+     2   6    -0.01   0.07  -0.01     0.00   0.06  -0.01    -0.11  -0.03  -0.04
+     3   7    -0.37   0.00   0.07    -0.01  -0.03   0.20    -0.31   0.01   0.04
+     4   6     0.45  -0.05  -0.06     0.00  -0.02  -0.19     0.36  -0.01  -0.02
+     5   6     0.02   0.06   0.00     0.01   0.05   0.00     0.10  -0.03   0.02
+     6   6    -0.42  -0.01   0.10     0.09  -0.05   0.13     0.30   0.01  -0.16
+     7   1    -0.12   0.04   0.06    -0.19  -0.14  -0.12    -0.12   0.18   0.13
+     8   1     0.25  -0.02  -0.03    -0.02   0.04  -0.32    -0.22  -0.04   0.24
+     9   1     0.01  -0.06  -0.04     0.09   0.20  -0.06     0.05  -0.14  -0.14
+    10   1    -0.26  -0.02  -0.02    -0.02   0.08   0.36    -0.14  -0.05  -0.14
+    11   1     0.21   0.01  -0.01     0.04   0.09  -0.38     0.20  -0.01   0.08
+    12   1    -0.15  -0.02   0.01    -0.18  -0.22  -0.20     0.17   0.01   0.01
+    13   1    -0.03   0.01   0.02     0.01   0.21   0.02     0.10  -0.10   0.01
+    14   1     0.08  -0.04  -0.03     0.16  -0.21   0.11     0.10   0.17  -0.10
+    15   1    -0.19   0.02   0.02     0.07   0.01   0.31     0.20  -0.03  -0.22
+                      4                      5                      6
+                      A                      A                      A
+ Frequencies --    368.7926               380.7419               409.5433
+ Red. masses --      2.9781                 2.5263                 2.0723
+ Frc consts  --      0.2386                 0.2158                 0.2048
+ IR Inten    --      0.2986                 0.8362                 8.5002
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6     0.16   0.06  -0.07    -0.07  -0.12  -0.04    -0.05  -0.05  -0.08
+     2   6    -0.12   0.09   0.11    -0.06  -0.04   0.12    -0.12   0.02   0.07
+     3   7    -0.08   0.13  -0.05     0.11  -0.04  -0.08     0.01   0.01  -0.08
+     4   6    -0.06  -0.12  -0.01     0.12   0.01  -0.09     0.04   0.06   0.08
+     5   6    -0.05  -0.08   0.09    -0.02   0.05   0.14     0.13   0.02  -0.11
+     6   6     0.17  -0.09  -0.06    -0.05   0.16  -0.02     0.01  -0.06   0.10
+     7   1     0.36  -0.01  -0.14     0.02  -0.36  -0.08    -0.02  -0.22  -0.11
+     8   1     0.04   0.09   0.01    -0.19  -0.01  -0.15    -0.16   0.04  -0.15
+     9   1    -0.46   0.11   0.29    -0.33   0.01   0.27    -0.43   0.09   0.24
+    10   1    -0.12   0.09  -0.09     0.02  -0.08  -0.08    -0.05  -0.01  -0.09
+    11   1    -0.08  -0.06  -0.10     0.05   0.12  -0.21     0.04  -0.04   0.25
+    12   1    -0.02  -0.25  -0.04     0.19  -0.20  -0.13     0.01   0.30   0.12
+    13   1    -0.24  -0.06   0.17    -0.24   0.07   0.22     0.36   0.03  -0.19
+    14   1     0.33  -0.04  -0.10     0.07   0.38  -0.04    -0.06  -0.29   0.11
+    15   1     0.13  -0.10  -0.05    -0.16   0.07  -0.18     0.09   0.02   0.28
+                      7                      8                      9
+                      A                      A                      A
+ Frequencies --    474.4742               529.0095               770.6444
+ Red. masses --      2.2047                 1.9603                 1.4780
+ Frc consts  --      0.2924                 0.3232                 0.5172
+ IR Inten    --      3.7415                15.1718                36.5762
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6     0.01   0.06  -0.02    -0.03  -0.09   0.00    -0.02   0.01   0.02
+     2   6    -0.09   0.02  -0.07     0.14   0.00   0.09     0.02   0.00   0.02
+     3   7    -0.01  -0.06  -0.01    -0.08   0.17  -0.02    -0.03   0.02   0.01
+     4   6    -0.08  -0.12   0.03    -0.06  -0.04   0.01    -0.04  -0.04   0.00
+     5   6     0.22  -0.02   0.06     0.03  -0.02   0.01     0.17  -0.01  -0.06
+     6   6    -0.04   0.10   0.04    -0.01   0.00   0.00    -0.02   0.04  -0.02
+     7   1    -0.03   0.23   0.00    -0.19  -0.46   0.02     0.01  -0.06   0.00
+     8   1     0.09  -0.02   0.07    -0.06   0.10  -0.36     0.04   0.02  -0.08
+     9   1    -0.13   0.06  -0.05     0.37  -0.12  -0.04     0.10  -0.05  -0.02
+    10   1     0.05   0.03   0.09    -0.03  -0.05  -0.35     0.01  -0.03  -0.07
+    11   1    -0.08   0.05  -0.23     0.04   0.02  -0.15    -0.29  -0.01   0.11
+    12   1    -0.23  -0.36   0.00    -0.18  -0.16   0.00     0.09   0.03  -0.01
+    13   1     0.54  -0.04  -0.06     0.30  -0.03  -0.09    -0.51   0.00   0.21
+    14   1    -0.17   0.37   0.08    -0.14   0.11   0.04     0.30  -0.11  -0.11
+    15   1    -0.05  -0.01  -0.26     0.07  -0.04  -0.15    -0.57   0.03   0.29
+                     10                     11                     12
+                      A                      A                      A
+ Frequencies --    789.0320               872.2439               892.2834
+ Red. masses --      1.3108                 1.2049                 1.2114
+ Frc consts  --      0.4808                 0.5401                 0.5682
+ IR Inten    --     41.9972                48.4098                 2.5909
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6     0.02   0.04   0.03    -0.02   0.00  -0.01     0.04  -0.01  -0.01
+     2   6    -0.13   0.02   0.05    -0.06  -0.01   0.02    -0.08   0.04   0.05
+     3   7     0.03  -0.01  -0.02     0.02   0.00   0.00     0.03  -0.04   0.00
+     4   6     0.01  -0.01  -0.03     0.02   0.03   0.07     0.00  -0.02   0.02
+     5   6    -0.02  -0.02  -0.01    -0.05   0.01   0.01     0.01   0.04  -0.02
+     6   6     0.03   0.00   0.01     0.00   0.04  -0.06    -0.02  -0.01  -0.02
+     7   1    -0.28  -0.13   0.11     0.22   0.02  -0.07    -0.40   0.06   0.13
+     8   1     0.67  -0.09  -0.44     0.22  -0.13   0.00    -0.36   0.13   0.14
+     9   1     0.24  -0.09  -0.16     0.14  -0.04  -0.09     0.29   0.01  -0.15
+    10   1     0.09   0.02   0.00     0.20  -0.08  -0.19     0.32  -0.10  -0.22
+    11   1    -0.04  -0.07   0.11     0.31   0.14  -0.29    -0.17   0.05   0.01
+    12   1     0.21   0.09  -0.03    -0.27  -0.27   0.06    -0.18  -0.06   0.03
+    13   1    -0.04  -0.01   0.00     0.19  -0.17  -0.10    -0.12   0.04   0.03
+    14   1    -0.17   0.06   0.05     0.16  -0.28  -0.10     0.31  -0.07  -0.11
+    15   1     0.04  -0.02  -0.06    -0.23   0.14   0.36     0.40   0.06  -0.08
+                     13                     14                     15
+                      A                      A                      A
+ Frequencies --    935.8713               991.5174              1004.7737
+ Red. masses --      1.2511                 1.0988                 1.2799
+ Frc consts  --      0.6456                 0.6364                 0.7613
+ IR Inten    --     52.3951                 4.5070                14.1426
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6    -0.01  -0.03  -0.07     0.01   0.03   0.03    -0.04  -0.07  -0.01
+     2   6    -0.06  -0.01   0.03    -0.01   0.01   0.01    -0.01  -0.01  -0.02
+     3   7    -0.01   0.03   0.06     0.01  -0.03  -0.03     0.02   0.06   0.01
+     4   6     0.00  -0.01  -0.06    -0.01  -0.01  -0.03    -0.02   0.04   0.03
+     5   6    -0.01  -0.01   0.01    -0.04   0.00   0.02     0.05   0.00  -0.04
+     6   6     0.00   0.00   0.05     0.02  -0.02   0.01    -0.02  -0.06   0.04
+     7   1     0.46   0.13  -0.19    -0.07  -0.10   0.04    -0.12   0.23   0.04
+     8   1    -0.07  -0.15   0.25    -0.08   0.13  -0.08     0.31  -0.33   0.12
+     9   1     0.31   0.01  -0.16     0.04  -0.10  -0.02    -0.12   0.17   0.05
+    10   1     0.29  -0.16  -0.35    -0.04   0.03   0.09     0.03  -0.02  -0.11
+    11   1    -0.08  -0.13   0.18     0.23  -0.21   0.12     0.42  -0.02  -0.16
+    12   1     0.20   0.21  -0.04    -0.32   0.30   0.07    -0.27   0.07   0.06
+    13   1     0.12   0.15  -0.03     0.28   0.27  -0.07    -0.37   0.15   0.14
+    14   1    -0.12   0.19   0.09     0.45   0.24  -0.09     0.14   0.20   0.00
+    15   1    -0.14  -0.07  -0.07    -0.41  -0.14  -0.06     0.08  -0.15  -0.27
+                     16                     17                     18
+                      A                      A                      A
+ Frequencies --   1023.9508              1042.0291              1050.9993
+ Red. masses --      1.4160                 1.3291                 1.1779
+ Frc consts  --      0.8747                 0.8503                 0.7666
+ IR Inten    --      3.9922                 1.7426                 2.8150
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6     0.05  -0.03  -0.04    -0.03  -0.09  -0.01    -0.04   0.04   0.04
+     2   6    -0.08  -0.01   0.04    -0.02   0.00   0.01    -0.03   0.02  -0.01
+     3   7     0.01   0.02  -0.03     0.02   0.08  -0.01    -0.01  -0.02  -0.03
+     4   6    -0.02   0.11   0.02    -0.03  -0.06  -0.02     0.00   0.00   0.02
+     5   6     0.04  -0.02   0.02     0.00  -0.01   0.01     0.04   0.00  -0.03
+     6   6     0.03  -0.07  -0.01    -0.05   0.07  -0.01    -0.06  -0.01   0.04
+     7   1    -0.13   0.05   0.02    -0.07   0.17   0.03     0.58  -0.34  -0.17
+     8   1    -0.33   0.07   0.17     0.10  -0.26   0.20    -0.03   0.12  -0.12
+     9   1     0.37  -0.16  -0.22     0.15   0.03  -0.08     0.20  -0.22  -0.15
+    10   1    -0.31   0.16   0.31    -0.31   0.19   0.29    -0.04   0.14   0.23
+    11   1     0.20   0.20  -0.23     0.06  -0.20   0.12     0.16  -0.02  -0.06
+    12   1     0.20  -0.10  -0.05     0.34   0.03  -0.05    -0.07  -0.02   0.02
+    13   1    -0.05  -0.10   0.05     0.25  -0.06  -0.09    -0.21   0.04   0.07
+    14   1    -0.20   0.04   0.05     0.44  -0.10  -0.13     0.16   0.03  -0.01
+    15   1    -0.32  -0.17  -0.07     0.22   0.18   0.13     0.39   0.03  -0.14
+                     19                     20                     21
+                      A                      A                      A
+ Frequencies --   1068.8344              1117.9642              1183.2445
+ Red. masses --      1.3503                 1.2828                 1.5552
+ Frc consts  --      0.9089                 0.9447                 1.2829
+ IR Inten    --      0.3328                 7.0783                 2.8013
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6     0.05   0.02  -0.02     0.01   0.06   0.02     0.04  -0.11   0.08
+     2   6    -0.01  -0.03   0.00     0.01  -0.04  -0.03    -0.06   0.03  -0.13
+     3   7    -0.02  -0.01   0.01    -0.04  -0.02   0.06    -0.01   0.07   0.03
+     4   6    -0.04  -0.09   0.01    -0.06   0.07   0.00    -0.01   0.00   0.00
+     5   6    -0.01   0.01  -0.05     0.02  -0.01   0.00     0.00   0.03   0.00
+     6   6     0.05   0.11   0.02    -0.05  -0.04   0.01     0.02  -0.01  -0.02
+     7   1    -0.15  -0.01   0.03    -0.08  -0.06   0.03    -0.03  -0.39   0.09
+     8   1    -0.22   0.16   0.00    -0.02   0.15  -0.14    -0.08  -0.08   0.10
+     9   1    -0.02  -0.06   0.00    -0.18  -0.02   0.09    -0.21  -0.09  -0.05
+    10   1     0.04  -0.03  -0.05     0.16  -0.17  -0.25     0.66   0.42   0.22
+    11   1     0.67  -0.39   0.01     0.26   0.07  -0.17    -0.03   0.00   0.01
+    12   1     0.11   0.06   0.02     0.65  -0.10  -0.12     0.09  -0.03  -0.02
+    13   1    -0.25   0.02   0.04     0.16  -0.06  -0.06     0.04   0.09  -0.01
+    14   1    -0.31  -0.01   0.11     0.40   0.05  -0.10    -0.07  -0.03   0.00
+    15   1     0.05   0.18   0.19     0.03  -0.07  -0.12    -0.15  -0.03   0.02
+                     22                     23                     24
+                      A                      A                      A
+ Frequencies --   1268.1600              1291.7727              1322.2634
+ Red. masses --      1.5979                 1.8238                 1.2762
+ Frc consts  --      1.5141                 1.7931                 1.3147
+ IR Inten    --      3.6758                 4.5156                 3.1401
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6    -0.02  -0.02   0.01     0.00   0.00   0.03     0.03  -0.04   0.07
+     2   6     0.03   0.06   0.03    -0.01   0.03  -0.01    -0.01   0.08  -0.03
+     3   7    -0.02  -0.05  -0.04     0.00  -0.02   0.00    -0.03  -0.06  -0.03
+     4   6     0.01  -0.07   0.10    -0.05   0.02  -0.05    -0.02   0.02  -0.03
+     5   6    -0.04   0.12  -0.08     0.10   0.02   0.18    -0.01  -0.02  -0.01
+     6   6     0.01  -0.04  -0.02    -0.06  -0.05  -0.14     0.03   0.02   0.03
+     7   1     0.08   0.00  -0.01     0.05  -0.11   0.01     0.08  -0.31   0.04
+     8   1     0.05  -0.06   0.02     0.04  -0.01   0.00    -0.02  -0.04   0.09
+     9   1     0.12   0.30   0.00     0.04   0.22  -0.03     0.16   0.76  -0.09
+    10   1    -0.07   0.00   0.06    -0.08  -0.12  -0.09    -0.11  -0.11  -0.06
+    11   1     0.02  -0.04   0.02     0.21  -0.10  -0.02     0.06  -0.01  -0.03
+    12   1     0.33  -0.50   0.00     0.01   0.34  -0.01     0.00   0.10  -0.02
+    13   1     0.03   0.65  -0.05     0.11   0.41   0.23    -0.03  -0.43  -0.05
+    14   1    -0.07   0.00   0.00    -0.24  -0.58  -0.12     0.04   0.13   0.04
+    15   1    -0.16  -0.10  -0.07     0.10   0.00  -0.04    -0.06   0.00   0.03
+                     25                     26                     27
+                      A                      A                      A
+ Frequencies --   1370.1575              1452.3646              1493.6535
+ Red. masses --      1.8298                 1.3358                 1.2906
+ Frc consts  --      2.0240                 1.6601                 1.6964
+ IR Inten    --     34.8505                 8.5279                 2.3215
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6    -0.04  -0.01  -0.05    -0.02   0.01  -0.01    -0.02   0.05  -0.06
+     2   6     0.10   0.04   0.14     0.01   0.05  -0.01     0.05   0.11   0.02
+     3   7    -0.11  -0.09  -0.10     0.02  -0.01   0.01    -0.02  -0.05   0.00
+     4   6    -0.04   0.03  -0.03    -0.01  -0.01  -0.03    -0.02  -0.01   0.01
+     5   6     0.01   0.01   0.04     0.01   0.15   0.02     0.00  -0.02   0.00
+     6   6     0.00  -0.01   0.00     0.01  -0.01   0.03     0.01  -0.01  -0.01
+     7   1     0.03   0.39  -0.04    -0.01  -0.09  -0.02    -0.20  -0.46  -0.03
+     8   1     0.07  -0.04  -0.07     0.04  -0.09   0.11     0.15  -0.34   0.54
+     9   1     0.08   0.02   0.16    -0.05  -0.27   0.01    -0.06  -0.37   0.05
+    10   1     0.62   0.38   0.31    -0.08  -0.09  -0.06    -0.04  -0.09  -0.05
+    11   1     0.13  -0.02  -0.05     0.10  -0.29   0.31     0.01   0.11  -0.18
+    12   1     0.07   0.15  -0.03    -0.06  -0.25  -0.05     0.09   0.17   0.02
+    13   1     0.01  -0.25   0.01    -0.02  -0.48  -0.04     0.00   0.04   0.00
+    14   1    -0.01  -0.05   0.00     0.02  -0.34   0.00    -0.04   0.17   0.01
+    15   1     0.00  -0.03  -0.04    -0.16  -0.23  -0.40     0.04   0.07   0.16
+                     28                     29                     30
+                      A                      A                      A
+ Frequencies --   1552.1533              1567.2880              1636.9428
+ Red. masses --      1.3232                 1.6995                 3.1091
+ Frc consts  --      1.8782                 2.4596                 4.9085
+ IR Inten    --      7.2802                 5.8201                15.3087
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6     0.00  -0.03   0.02    -0.01  -0.09   0.04     0.02  -0.16   0.05
+     2   6    -0.01   0.03  -0.01    -0.01   0.11  -0.03     0.01   0.27  -0.03
+     3   7     0.01   0.00   0.01     0.02  -0.01   0.02    -0.01  -0.07   0.01
+     4   6     0.01  -0.12   0.05    -0.02  -0.04   0.00    -0.03   0.11  -0.02
+     5   6    -0.03   0.05  -0.03     0.03   0.12   0.03    -0.02  -0.22  -0.03
+     6   6     0.03   0.04   0.04    -0.02  -0.12  -0.07     0.05   0.13   0.05
+     7   1     0.06   0.12   0.01     0.16   0.30   0.03     0.12   0.33   0.08
+     8   1    -0.03   0.05  -0.12    -0.06   0.10  -0.30    -0.08   0.03  -0.26
+     9   1    -0.01  -0.08  -0.02    -0.07  -0.26  -0.03    -0.11  -0.45  -0.03
+    10   1    -0.07  -0.04  -0.02    -0.11  -0.13  -0.10    -0.12  -0.23  -0.16
+    11   1    -0.09   0.29  -0.52     0.05  -0.04  -0.05     0.03  -0.01   0.15
+    12   1     0.17   0.55   0.14     0.06   0.11   0.01    -0.01  -0.23  -0.08
+    13   1    -0.02  -0.08  -0.06     0.00  -0.23   0.01     0.01   0.28   0.01
+    14   1     0.03  -0.27   0.02    -0.09   0.53  -0.03     0.01  -0.30   0.05
+    15   1    -0.12  -0.12  -0.31     0.08   0.10   0.47    -0.06   0.02  -0.20
+                     31                     32                     33
+                      A                      A                      A
+ Frequencies --   3057.5441              3141.8228              3153.9450
+ Red. masses --      1.0864                 1.0597                 1.0676
+ Frc consts  --      5.9838                 6.1630                 6.2570
+ IR Inten    --     53.7768                19.8597                14.4293
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6     0.00   0.00   0.00     0.00   0.00   0.00     0.00   0.00   0.00
+     2   6    -0.04   0.01  -0.07     0.00   0.00   0.00     0.00   0.00   0.00
+     3   7     0.00   0.00   0.00     0.00   0.00   0.00     0.00   0.00   0.00
+     4   6     0.00   0.00   0.00     0.00   0.05  -0.05     0.00   0.01   0.00
+     5   6     0.00   0.00   0.00     0.00   0.00   0.00    -0.02   0.01  -0.05
+     6   6     0.00   0.00   0.00     0.00   0.01   0.01     0.00  -0.04  -0.02
+     7   1     0.00   0.00   0.00     0.00   0.00   0.00     0.01   0.00   0.03
+     8   1    -0.04  -0.06  -0.03     0.00   0.00   0.00    -0.02  -0.04  -0.02
+     9   1     0.48  -0.05   0.87     0.00   0.00   0.00     0.00   0.00   0.00
+    10   1    -0.01   0.04  -0.02     0.00   0.01  -0.01     0.00   0.00   0.00
+    11   1     0.00   0.00   0.00    -0.17  -0.41  -0.29    -0.04  -0.10  -0.06
+    12   1     0.00   0.00   0.00     0.10  -0.13   0.82     0.00   0.00   0.02
+    13   1     0.00   0.00   0.00     0.00   0.00   0.01     0.23  -0.07   0.62
+    14   1     0.00   0.00   0.00    -0.02   0.01  -0.09     0.11  -0.03   0.43
+    15   1     0.00   0.00   0.00     0.02  -0.07   0.03    -0.12   0.53  -0.21
+                     34                     35                     36
+                      A                      A                      A
+ Frequencies --   3160.1129              3170.3127              3224.6106
+ Red. masses --      1.0791                 1.0597                 1.1133
+ Frc consts  --      6.3494                 6.2755                 6.8206
+ IR Inten    --      8.8574                 9.9050                13.9290
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6     0.00  -0.01   0.00    -0.02  -0.06   0.02     0.00   0.00   0.00
+     2   6     0.00   0.00   0.00     0.00   0.00  -0.01     0.00   0.00   0.00
+     3   7     0.00   0.00   0.00     0.00   0.00   0.00     0.00   0.00   0.00
+     4   6     0.00   0.00   0.01     0.00   0.00   0.00    -0.03  -0.05  -0.08
+     5   6    -0.02   0.00  -0.06     0.00   0.00   0.00     0.00   0.00  -0.01
+     6   6     0.01   0.03   0.03     0.00   0.00   0.00     0.00  -0.01   0.01
+     7   1    -0.02   0.00  -0.05    -0.16   0.03  -0.54     0.00   0.00   0.01
+     8   1     0.03   0.06   0.03     0.36   0.65   0.33     0.00   0.01   0.00
+     9   1     0.00   0.00   0.00     0.03  -0.01   0.05     0.00   0.00   0.00
+    10   1     0.00   0.00   0.00     0.00   0.00   0.00     0.00   0.01  -0.01
+    11   1    -0.01  -0.03  -0.02     0.00  -0.01   0.00     0.27   0.66   0.43
+    12   1    -0.02   0.02  -0.12     0.00   0.00   0.01     0.06  -0.09   0.50
+    13   1     0.25  -0.07   0.66    -0.01   0.00  -0.02     0.04  -0.01   0.11
+    14   1    -0.13   0.03  -0.52     0.02   0.00   0.08    -0.02   0.00  -0.10
+    15   1     0.09  -0.38   0.15    -0.02   0.06  -0.02    -0.02   0.10  -0.04
+                     37                     38                     39
+                      A                      A                      A
+ Frequencies --   3231.3515              3257.2071              3437.5154
+ Red. masses --      1.1154                 1.1146                 1.0758
+ Frc consts  --      6.8617                 6.9672                 7.4897
+ IR Inten    --     14.8492                 7.6244                 3.7291
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6     0.00   0.00   0.00    -0.04  -0.03  -0.08     0.00   0.00   0.00
+     2   6     0.00   0.00   0.00     0.00   0.00   0.00     0.00   0.00   0.01
+     3   7     0.00   0.00   0.00     0.00   0.00   0.00     0.02  -0.06   0.04
+     4   6     0.00  -0.01  -0.01     0.00   0.00   0.00     0.00   0.00   0.00
+     5   6    -0.01   0.00  -0.01     0.00   0.00   0.00     0.00   0.00   0.00
+     6   6    -0.03   0.05  -0.08     0.00   0.00   0.00     0.00   0.00   0.00
+     7   1    -0.01   0.00  -0.01     0.22  -0.06   0.79     0.00   0.00   0.00
+     8   1    -0.01  -0.01   0.00     0.25   0.45   0.21     0.00   0.00   0.00
+     9   1     0.00   0.00   0.00     0.02   0.00   0.04    -0.02   0.01  -0.04
+    10   1     0.00   0.00   0.00     0.00   0.00   0.00    -0.24   0.80  -0.55
+    11   1     0.04   0.09   0.06     0.00  -0.01   0.00     0.00   0.00   0.00
+    12   1     0.01  -0.02   0.08     0.00   0.00   0.00     0.00   0.00  -0.01
+    13   1     0.05  -0.01   0.13     0.00   0.00   0.01     0.00   0.00   0.00
+    14   1     0.16  -0.02   0.68     0.00   0.00   0.01     0.00   0.00   0.00
+    15   1     0.14  -0.62   0.23     0.00  -0.01   0.00     0.00   0.00   0.00
+
+ -------------------
+ - Thermochemistry -
+ -------------------
+ Temperature   298.150 Kelvin.  Pressure   1.00000 Atm.
+ Atom     1 has atomic number  6 and mass  12.00000
+ Atom     2 has atomic number  6 and mass  12.00000
+ Atom     3 has atomic number  7 and mass  14.00307
+ Atom     4 has atomic number  6 and mass  12.00000
+ Atom     5 has atomic number  6 and mass  12.00000
+ Atom     6 has atomic number  6 and mass  12.00000
+ Atom     7 has atomic number  1 and mass   1.00783
+ Atom     8 has atomic number  1 and mass   1.00783
+ Atom     9 has atomic number  1 and mass   1.00783
+ Atom    10 has atomic number  1 and mass   1.00783
+ Atom    11 has atomic number  1 and mass   1.00783
+ Atom    12 has atomic number  1 and mass   1.00783
+ Atom    13 has atomic number  1 and mass   1.00783
+ Atom    14 has atomic number  1 and mass   1.00783
+ Atom    15 has atomic number  1 and mass   1.00783
+ Molecular mass:    83.07350 amu.
+ Principal axes and moments of inertia in atomic units:
+                           1         2         3
+     Eigenvalues --   385.77011 456.98761 742.36417
+           X            0.99515   0.09541   0.02409
+           Y           -0.09495   0.99529  -0.01944
+           Z           -0.02583   0.01706   0.99952
+ This molecule is an asymmetric top.
+ Rotational symmetry number  1.
+ Rotational temperatures (Kelvin)      0.22452     0.18953     0.11667
+ Rotational constants (GHZ):           4.67828     3.94921     2.43107
+    1 imaginary frequencies ignored.
+ Zero-point vibrational energy     341593.1 (Joules/Mol)
+                                   81.64272 (Kcal/Mol)
+ Warning -- explicit consideration of   7 degrees of freedom as
+           vibrations may cause significant error
+ Vibrational temperatures:    230.59   366.19   530.61   547.80   589.24
+          (Kelvin)            682.66   761.13  1108.79  1135.24  1254.96
+                             1283.80  1346.51  1426.57  1445.65  1473.24
+                             1499.25  1512.15  1537.81  1608.50  1702.42
+                             1824.60  1858.57  1902.44  1971.35  2089.63
+                             2149.03  2233.20  2254.98  2355.20  4399.12
+                             4520.38  4537.82  4546.70  4561.37  4639.50
+                             4649.19  4686.39  4945.82
+ 
+ Zero-point correction=                           0.130106 (Hartree/Particle)
+ Thermal correction to Energy=                    0.136096
+ Thermal correction to Enthalpy=                  0.137040
+ Thermal correction to Gibbs Free Energy=         0.101037
+ Sum of electronic and zero-point Energies=           -250.457955
+ Sum of electronic and thermal Energies=              -250.451965
+ Sum of electronic and thermal Enthalpies=            -250.451021
+ Sum of electronic and thermal Free Energies=         -250.487025
+ 
+                     E (Thermal)             CV                S
+                      KCal/Mol        Cal/Mol-Kelvin    Cal/Mol-Kelvin
+ Total                   85.402             22.931             75.775
+ Electronic               0.000              0.000              0.000
+ Translational            0.889              2.981             39.165
+ Rotational               0.889              2.981             26.373
+ Vibrational             83.624             16.969             10.237
+ Vibration     1          0.622              1.891              2.547
+ Vibration     2          0.665              1.755              1.699
+ Vibration     3          0.741              1.536              1.085
+ Vibration     4          0.750              1.511              1.036
+ Vibration     5          0.774              1.450              0.928
+ Vibration     6          0.831              1.307              0.725
+ Vibration     7          0.884              1.186              0.589
+                       Q            Log10(Q)             Ln(Q)
+ Total Bot       0.335974D-46        -46.473695       -107.009636
+ Total V=0       0.234875D+14         13.370837         30.787491
+ Vib (Bot)       0.871740D-59        -59.059613       -135.989784
+ Vib (Bot)    1  0.126130D+01          0.100819          0.232143
+ Vib (Bot)    2  0.765184D+00         -0.116234         -0.267639
+ Vib (Bot)    3  0.494068D+00         -0.306213         -0.705082
+ Vib (Bot)    4  0.474630D+00         -0.323645         -0.745220
+ Vib (Bot)    5  0.432146D+00         -0.364370         -0.838993
+ Vib (Bot)    6  0.354154D+00         -0.450808         -1.038024
+ Vib (Bot)    7  0.302596D+00         -0.519137         -1.195357
+ Vib (V=0)       0.609423D+01          0.784919          1.807343
+ Vib (V=0)    1  0.185679D+01          0.268763          0.618849
+ Vib (V=0)    2  0.141406D+01          0.150468          0.346465
+ Vib (V=0)    3  0.120292D+01          0.080238          0.184756
+ Vib (V=0)    4  0.118940D+01          0.075328          0.173450
+ Vib (V=0)    5  0.116087D+01          0.064784          0.149170
+ Vib (V=0)    6  0.111272D+01          0.046386          0.106807
+ Vib (V=0)    7  0.108444D+01          0.035204          0.081059
+ Electronic      0.100000D+01          0.000000          0.000000
+ Translational   0.297610D+08          7.473648         17.208710
+ Rotational      0.129500D+06          5.112271         11.771438
+ ***** Axes restored to original set *****
+ -------------------------------------------------------------------
+ Center     Atomic                   Forces (Hartrees/Bohr)
+ Number     Number              X              Y              Z
+ -------------------------------------------------------------------
+      1        6           0.000015133   -0.000006657    0.000000475
+      2        6          -0.000003729    0.000006900   -0.000000609
+      3        7          -0.000008086   -0.000000382    0.000001590
+      4        6           0.000002331   -0.000001810    0.000000642
+      5        6           0.000007074    0.000006754   -0.000000428
+      6        6          -0.000016910   -0.000005120   -0.000000161
+      7        1          -0.000001675    0.000000780    0.000001501
+      8        1           0.000000003    0.000000152    0.000000910
+      9        1          -0.000000058   -0.000000528    0.000000226
+     10        1          -0.000001311   -0.000000880   -0.000000637
+     11        1           0.000001828    0.000000205   -0.000000887
+     12        1           0.000002180   -0.000000448   -0.000001111
+     13        1          -0.000000126    0.000000582   -0.000000207
+     14        1           0.000001904    0.000000149   -0.000000863
+     15        1           0.000001443    0.000000304   -0.000000440
+ -------------------------------------------------------------------
+ Cartesian Forces:  Max     0.000016910 RMS     0.000004341
+
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Search for a local minimum.
+ Step number   1 out of a maximum of    2
+ All quantities printed in internal units (Hartrees-Bohrs-Radians)
+ Second derivative matrix not updated -- analytic derivatives used.
+ ITU=  0
+     Eigenvalues ---   -0.12479   0.00249   0.00952   0.01099   0.01479
+     Eigenvalues ---    0.01621   0.01953   0.02812   0.03188   0.03834
+     Eigenvalues ---    0.03958   0.04165   0.04872   0.05543   0.06276
+     Eigenvalues ---    0.07083   0.07741   0.08398   0.08776   0.13031
+     Eigenvalues ---    0.14296   0.15143   0.16103   0.17715   0.18959
+     Eigenvalues ---    0.23528   0.29752   0.33882   0.44083   0.54762
+     Eigenvalues ---    0.63422   0.77968   0.86269   0.92751   0.93701
+     Eigenvalues ---    1.02611   1.11468   1.13007   1.24787
+ Eigenvalue     1 is  -1.25D-01 should be greater than     0.000000 Eigenvector:
+                          X4        X6        X1        X3        Z1
+   1                    0.51560  -0.47702   0.46284  -0.42851  -0.12856
+                          X10       Z6        Z3        X8        Y2
+   1                   -0.11274   0.10996   0.09320   0.08874   0.08545
+ Angle between quadratic step and forces=  64.75 degrees.
+ Linear search not attempted -- first point.
+ B after Tr=    -0.000001    0.000000   -0.000006
+         Rot=    1.000000   -0.000001    0.000000    0.000000 Ang=   0.00 deg.
+ Variable       Old X    -DE/DX   Delta X   Delta X   Delta X     New X
+                                 (Linear)    (Quad)   (Total)
+    X1        2.12111   0.00002   0.00000   0.00021   0.00021   2.12132
+    Y1        2.10616  -0.00001   0.00000  -0.00002  -0.00002   2.10614
+    Z1       -0.58621   0.00000   0.00000   0.00001   0.00001  -0.58620
+    X2        2.67011   0.00000   0.00000   0.00000   0.00000   2.67012
+    Y2       -0.25589   0.00001   0.00000   0.00000   0.00000  -0.25589
+    Z2        0.43205   0.00000   0.00000   0.00000  -0.00001   0.43205
+    X3        1.57101  -0.00001   0.00000  -0.00001  -0.00001   1.57099
+    Y3       -2.35031   0.00000   0.00000   0.00002   0.00002  -2.35030
+    Z3       -0.50705   0.00000   0.00000  -0.00012  -0.00013  -0.50719
+    X4       -1.97831   0.00000   0.00000  -0.00001  -0.00001  -1.97832
+    Y4       -2.17026   0.00000   0.00000  -0.00001  -0.00001  -2.17026
+    Z4        0.26374   0.00000   0.00000   0.00009   0.00008   0.26382
+    X5       -2.74151   0.00001   0.00000   0.00000   0.00000  -2.74151
+    Y5        0.25253   0.00001   0.00000   0.00000   0.00000   0.25253
+    Z5       -0.51709   0.00000   0.00000  -0.00001  -0.00001  -0.51710
+    X6       -1.74421  -0.00002   0.00000  -0.00021  -0.00021  -1.74442
+    Y6        2.38053  -0.00001   0.00000   0.00001   0.00001   2.38054
+    Z6        0.65976   0.00000   0.00000  -0.00001  -0.00001   0.65976
+    X7        1.60598   0.00000   0.00000   0.00008   0.00007   1.60605
+    Y7        2.25027   0.00000   0.00000   0.00007   0.00007   2.25034
+    Z7       -2.56276   0.00000   0.00000   0.00006   0.00006  -2.56271
+    X8        3.03270   0.00000   0.00000   0.00002   0.00002   3.03272
+    Y8        3.76582   0.00000   0.00000   0.00001   0.00001   3.76582
+    Z8        0.21101   0.00000   0.00000   0.00015   0.00015   0.21116
+    X9        3.64482   0.00000   0.00000  -0.00007  -0.00007   3.64476
+    Y9       -0.31145   0.00000   0.00000  -0.00008  -0.00008  -0.31153
+    Z9        2.26095   0.00000   0.00000   0.00004   0.00003   2.26098
+   X10        2.05315   0.00000   0.00000   0.00005   0.00004   2.05319
+   Y10       -3.87038   0.00000   0.00000  -0.00003  -0.00003  -3.87041
+   Z10        0.58856   0.00000   0.00000  -0.00021  -0.00022   0.58834
+   X11       -2.65213   0.00000   0.00000  -0.00007  -0.00007  -2.65220
+   Y11       -3.80171   0.00000   0.00000  -0.00004  -0.00004  -3.80175
+   Z11       -0.78596   0.00000   0.00000   0.00017   0.00016  -0.78580
+   X12       -1.79186   0.00000   0.00000   0.00012   0.00012  -1.79174
+   Y12       -2.51681   0.00000   0.00000   0.00009   0.00009  -2.51673
+   Z12        2.28270   0.00000   0.00000   0.00009   0.00008   2.28278
+   X13       -3.44534   0.00000   0.00000  -0.00002  -0.00003  -3.44537
+   Y13        0.45556   0.00000   0.00000  -0.00008  -0.00007   0.45549
+   Z13       -2.44070   0.00000   0.00000  -0.00001  -0.00001  -2.44071
+   X14       -1.30491   0.00000   0.00000  -0.00006  -0.00005  -1.30497
+   Y14        2.32607   0.00000   0.00000   0.00007   0.00007   2.32613
+   Z14        2.66483   0.00000   0.00000  -0.00005  -0.00005   2.66478
+   X15       -2.19409   0.00000   0.00000  -0.00001  -0.00001  -2.19410
+   Y15        4.25808   0.00000   0.00000   0.00000   0.00000   4.25808
+   Z15       -0.04574   0.00000   0.00000  -0.00013  -0.00013  -0.04587
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000017     0.000450     YES
+ RMS     Force            0.000004     0.000300     YES
+ Maximum Displacement     0.000223     0.001800     YES
+ RMS     Displacement     0.000083     0.001200     YES
+ Predicted change in Energy=-7.384888D-09
+ Optimization completed.
+    -- Stationary point found.
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+
+
+ ----------------------------------------------------------------------
+
+ Electric dipole moment (input orientation):
+ (Debye = 10**-18 statcoulomb cm , SI units = C m)
+                  (au)            (Debye)         (10**-30 SI)
+   Tot        0.570015D+00      0.144883D+01      0.483279D+01
+   x         -0.259462D-01     -0.659488D-01     -0.219981D+00
+   y          0.926840D-01      0.235579D+00      0.785808D+00
+   z          0.561831D+00      0.142803D+01      0.476340D+01
+
+ Dipole polarizability, Alpha (input orientation).
+ (esu units = cm**3 , SI units = C**2 m**2 J**-1)
+ Alpha(0;0):
+               (au)            (10**-24 esu)      (10**-40 SI)
+   iso        0.645662D+02      0.956772D+01      0.106455D+02
+   aniso      0.266704D+02      0.395215D+01      0.439736D+01
+   xx         0.708393D+02      0.104973D+02      0.116798D+02
+   yx         0.161590D+01      0.239451D+00      0.266425D+00
+   yy         0.743189D+02      0.110129D+02      0.122535D+02
+   zx         0.600455D+01      0.889782D+00      0.990016D+00
+   zy        -0.167118D+01     -0.247643D+00     -0.275541D+00
+   zz         0.485405D+02      0.719295D+01      0.800324D+01
+
+ ----------------------------------------------------------------------
+
+ Dipole orientation:
+     6          2.10006098          2.18134046         -0.33188037
+     6          2.68603922         -0.31278422          0.26270395
+     7          1.53752813         -2.23071568         -0.95344146
+     6         -1.97232920         -2.19161924         -0.00287809
+     6         -2.76124322          0.32302469         -0.34381038
+     6         -1.70348142          2.23505245          1.11675572
+     1          1.49603651          2.64299338         -2.23317565
+     1          3.05317774          3.69267000          0.68225646
+     1          3.74277342         -0.66134483          2.01194259
+     1          2.06336771         -3.90689346         -0.14266668
+     1         -2.69930717         -3.63317933         -1.27211030
+     1         -1.69546168         -2.86114709          1.92225584
+     1         -3.55114292          0.83350927         -2.17475499
+     1         -1.17358102          1.85693291          3.06418209
+     1         -2.17800978          4.20064023          0.74714474
+
+ Electric dipole moment (dipole orientation):
+ (Debye = 10**-18 statcoulomb cm , SI units = C m)
+                  (au)            (Debye)         (10**-30 SI)
+   Tot        0.570015D+00      0.144883D+01      0.483279D+01
+   x          0.000000D+00      0.000000D+00      0.000000D+00
+   y          0.000000D+00      0.000000D+00      0.000000D+00
+   z          0.570015D+00      0.144883D+01      0.483279D+01
+
+ Dipole polarizability, Alpha (dipole orientation).
+ (esu units = cm**3 , SI units = C**2 m**2 J**-1)
+ Alpha(0;0):
+               (au)            (10**-24 esu)      (10**-40 SI)
+   iso        0.645662D+02      0.956772D+01      0.106455D+02
+   aniso      0.266704D+02      0.395215D+01      0.439736D+01
+   xx         0.713507D+02      0.105731D+02      0.117641D+02
+   yx         0.722235D+00      0.107024D+00      0.119080D+00
+   yy         0.741781D+02      0.109921D+02      0.122303D+02
+   zx         0.514508D+01      0.762422D+00      0.848308D+00
+   zy         0.254579D+01      0.377247D+00      0.419744D+00
+   zz         0.481698D+02      0.713803D+01      0.794213D+01
+
+ ----------------------------------------------------------------------
+ Unable to Open any file for archive entry.
+ 1\1\GINC-JBFLEN3\Freq\RB3LYP\6-31G(d)\C5H9N1\FORESMAN\07-Dec-2026\0\\#
+  freq b3lyp/6-31g(d)\\transition structure for aza-Claisen rearrangeme
+ nt\\0,1\C,1.1224415254,1.1145321608,-0.3102077485\C,1.4129627868,-0.13
+ 54123042,0.2286336218\N,0.8313417646,-1.2437314922,-0.268320954\C,-1.0
+ 468761336,-1.1484509741,0.1395658686\C,-1.4507436638,0.1336321341,-0.2
+ 736296372\C,-0.9229940834,1.2597206969,0.3491317359\H,0.8498468336,1.1
+ 907895485,-1.3561553981\H,1.6048360573,1.9927847728,0.1116624082\H,1.9
+ 287568846,-0.1648112363,1.1964453951\H,1.0864781292,-2.0481170579,0.31
+ 14530128\H,-1.4034458537,-2.0117780968,-0.415912852\H,-0.9482090313,-1
+ .3318405073,1.2079532616\H,-1.8231948962,0.241072667,-1.2915627488\H,-
+ 0.6905296435,1.2309017939,1.4101674201\H,-1.1610616758,2.2532768948,-0
+ .0242063854\\Version=ES64L-G16RevC.01\State=1-A\HF=-250.5880614\RMSD=4
+ .034e-09\RMSF=4.341e-06\ZeroPoint=0.130106\Thermal=0.136096\ETot=-250.
+ 4519654\HTot=-250.4510213\GTot=-250.4870245\Dipole=-0.0259462,0.092684
+ ,0.5618308\DipoleDeriv=-0.2497915,0.0379401,0.0892225,0.2826574,-0.101
+ 086,0.0682713,-0.0513408,-0.0162795,0.0328527,-0.3425664,0.1458162,0.1
+ 09059,-0.2072298,0.4068701,0.0316513,0.3580243,0.0625353,0.2515276,-0.
+ 0408096,0.0812785,0.0303329,0.0916831,-0.4944989,-0.1819627,0.0502098,
+ -0.4129031,-0.2912429,0.1625006,-0.2042973,0.0430157,0.1736542,0.27358
+ 29,0.0598653,-0.1435844,0.0570901,0.1593998,-0.6071824,0.0736714,0.020
+ 9419,-0.2893471,-0.2633448,0.0115914,0.2738223,-0.0598878,0.0540781,0.
+ 5230958,0.0456214,0.0133326,0.0973671,0.1742369,-0.0686556,-0.062719,0
+ .109789,0.1038123,0.048967,-0.015978,-0.0564443,-0.0282954,0.0263004,-
+ 0.0042949,-0.0096151,0.0196455,-0.0531603,0.0548866,-0.1349783,-0.0236
+ 785,-0.0701987,-0.0260771,-0.022857,-0.0426164,-0.0153651,0.02481,0.08
+ 92458,-0.0858246,-0.0863901,-0.0484995,0.029133,0.0021047,-0.2199433,0
+ .0366698,-0.1441292,0.1413724,0.0583334,-0.0214488,0.005582,0.0532228,
+ 0.074672,-0.0350888,0.1957004,0.1136494,0.0307261,-0.0806392,-0.018418
+ ,-0.0530841,-0.0575843,-0.0386242,-0.0170575,-0.0473954,0.0217745,0.02
+ 44811,-0.0054903,-0.0254876,-0.022556,0.0146628,-0.0024763,0.0128931,0
+ .0532406,-0.1094379,0.1324045,-0.0006397,-0.0407246,0.0035335,0.020049
+ 6,0.0179509,-0.13072,0.0145702,-0.0996605,-0.0150741,-0.0063947,-0.028
+ 3049,0.0254228,0.020785,0.031052,0.01418,-0.0187866,-0.0952665,0.04774
+ 41,0.0915812,-0.0050078,0.0393105,-0.0762524,0.021712,0.0035557,0.0213
+ 768,0.0309928\Polar=70.8392946,1.6158956,74.3188543,6.0045481,-1.67118
+ 1,48.5404532\Quadrupole=-2.1238877,2.1897908,-0.0659031,0.4135002,2.21
+ 42912,-1.840441\PG=C01 [X(C5H9N1)]\NImag=1\\0.15922307,0.10168220,0.68
+ 261159,0.19662279,-0.05608306,0.59300476,-0.07048913,0.05413659,-0.051
+ 58496,0.33840399,-0.00857088,-0.29585897,0.11102337,0.05434357,0.68910
+ 705,-0.04981822,0.12141537,-0.15421768,0.22540051,-0.05762873,0.534674
+ 05,0.04373598,-0.03214889,0.00935086,-0.11806617,-0.03853689,-0.082234
+ 01,0.15368443,0.01453560,-0.07010895,-0.00628804,-0.11059702,-0.275667
+ 80,-0.11906781,0.01798757,0.64699092,0.01558368,-0.00567635,0.01725966
+ ,-0.05858531,-0.04902188,-0.13075068,0.13213926,-0.06611148,0.29383874
+ ,-0.04655529,0.03557942,-0.00497111,-0.03220274,-0.09288356,-0.0015371
+ 3,0.08567239,0.04423102,-0.01210448,0.10059017,0.02795827,-0.02092075,
+ -0.00108993,-0.00323988,0.03695422,0.00501452,-0.03974883,-0.05624418,
+ -0.00043583,0.05572757,0.68698534,-0.00559712,0.00547833,0.00067622,-0
+ .00868523,-0.00538806,-0.00345385,0.01169695,-0.00039461,-0.01829871,0
+ .13936788,-0.00946295,0.60471090,-0.02877133,0.00449927,-0.00045265,-0
+ .01255090,-0.00642495,-0.00192842,-0.02087309,0.01473459,0.00581874,-0
+ .07108092,0.06797759,-0.04607087,0.27013649,-0.06726191,0.03348064,-0.
+ 00028472,-0.00629983,-0.07108004,0.00027889,0.07682884,0.02708817,0.00
+ 270837,0.00191820,-0.28979193,0.07048953,0.00544517,0.66635396,-0.0044
+ 6187,0.00667275,0.00094572,-0.00041149,-0.00404391,0.00443010,0.005464
+ 36,-0.00737039,0.00050158,-0.04406341,0.08553280,-0.12997988,0.2111422
+ 3,0.00782104,0.58796130,0.08062150,-0.04359694,-0.00640238,-0.01333690
+ ,0.08146173,-0.00023753,-0.04771893,-0.02925948,-0.00934888,0.05427792
+ ,-0.03087628,0.01306118,-0.07904478,-0.03322092,-0.06937788,0.12147410
+ ,0.02858101,-0.03274623,-0.00026797,0.00255696,0.02518806,-0.00553572,
+ -0.02488334,-0.01360070,0.00016398,0.01789359,-0.05611021,-0.01048181,
+ -0.08726324,-0.27515677,-0.11419946,0.00534291,0.69975308,-0.00578788,
+ -0.00028706,-0.02253123,-0.00087065,0.00254382,-0.00027572,-0.00702035
+ ,0.00037279,0.00173707,0.01086092,-0.00011542,0.01204024,-0.07251520,-
+ 0.10536874,-0.16867838,0.17409729,0.02416597,0.60734771,-0.04173481,-0
+ .00595027,-0.07711000,-0.00279065,0.01031976,-0.01115142,-0.00642721,-
+ 0.00541143,0.00159279,0.00491639,-0.00318754,0.00005257,0.00093603,0.0
+ 0702192,0.00330034,-0.01404203,-0.00451684,0.01243178,0.05946677,-0.00
+ 105172,-0.05658000,0.01527458,0.00823900,0.00139990,0.03004895,0.00189
+ 244,0.00274807,-0.00200087,-0.00131354,0.00083476,0.00020221,-0.001899
+ 81,-0.00121138,0.00137664,0.00067950,0.00040348,-0.00121870,-0.0025245
+ 4,0.05239036,-0.08574229,0.02259035,-0.32770546,-0.00305047,-0.0047860
+ 0,-0.00782539,0.00355865,0.00056182,0.00003464,-0.00230942,0.00165160,
+ 0.00029028,-0.00106612,-0.00298562,0.00087864,0.00432992,0.00129725,-0
+ .00341177,0.08698487,-0.02174152,0.34177404,-0.08993122,-0.11452065,-0
+ .06267199,0.00517964,0.00979159,0.00589109,0.00277980,0.00156317,-0.00
+ 399011,0.00085602,-0.00085545,0.00049104,-0.00126078,0.00049939,0.0015
+ 7225,-0.00529031,-0.00620938,-0.00330243,-0.00266632,-0.00501652,-0.00
+ 163642,0.09242463,-0.10384761,-0.23793481,-0.08586057,-0.01660815,-0.0
+ 1691130,-0.01605477,0.00257676,-0.00393065,0.00500290,0.00038643,0.000
+ 61693,-0.00046854,-0.00031878,-0.00031746,0.00011000,0.00158185,0.0014
+ 3833,0.00044418,0.00261282,0.00429286,0.00194108,0.11357442,0.25350175
+ ,-0.06138581,-0.08715522,-0.09732659,0.00834077,0.00963141,0.00474602,
+ -0.00179096,0.00234589,0.00146576,-0.00138389,0.00084281,-0.00034640,0
+ .00047085,-0.00102942,-0.00083397,0.00378333,0.00348759,0.00157969,-0.
+ 01205344,-0.02370896,-0.00665776,0.06267537,0.09515381,0.09610416,0.00
+ 194292,-0.00296413,-0.00663714,-0.09701882,0.00691681,-0.10249492,-0.0
+ 0052499,-0.00833419,-0.02239807,0.00161682,-0.00159541,-0.00038400,0.0
+ 0296079,0.00073782,-0.00072489,-0.00044352,0.00022623,-0.00019854,0.00
+ 440888,0.00003292,-0.00185266,-0.00286015,0.00117753,0.00201871,0.0949
+ 4229,0.01138135,0.00174769,0.02835244,0.00468062,-0.06134322,0.0146319
+ 8,-0.02016239,-0.00446483,-0.02772299,0.00251751,-0.00079242,-0.002030
+ 82,-0.00126928,0.00111050,0.00066619,-0.00065444,-0.00030729,-0.000444
+ 91,0.00179141,-0.00452389,0.00192970,0.00025883,0.00070511,-0.00055403
+ ,0.00189952,0.06498066,-0.00697144,0.00040463,-0.01029088,-0.11164677,
+ 0.01831668,-0.24738061,-0.01178794,-0.00673888,-0.00657637,0.00131415,
+ 0.00038688,-0.00146182,-0.00146476,-0.00025193,0.00099921,0.00087868,0
+ .00014530,-0.00063561,-0.00389346,0.00291348,0.00182646,0.00282469,-0.
+ 00028776,-0.00039584,0.12821694,-0.01386265,0.26068214,0.00520369,-0.0
+ 0493171,-0.00431657,0.00358994,-0.01892798,0.00943197,-0.06575870,0.07
+ 592512,-0.05772121,-0.00290504,0.01045072,-0.00879295,-0.00256417,0.00
+ 347401,0.00196479,-0.00250803,-0.00134997,-0.00042107,-0.00059180,0.00
+ 029310,-0.00026597,0.00010253,-0.00065889,-0.00008295,-0.00405340,-0.0
+ 0017343,0.00299622,0.06988403,-0.00584561,-0.00404016,-0.00403188,0.01
+ 245203,-0.03174820,0.02759557,0.05604031,-0.25588595,0.14170994,-0.000
+ 26656,0.00094430,0.00214915,0.00034379,-0.00042671,-0.00044950,-0.0007
+ 2691,0.00037643,0.00010328,-0.00007885,0.00031347,0.00003102,0.0007395
+ 6,-0.00153238,0.00077210,0.00160298,0.00271482,-0.00098405,-0.06426870
+ ,0.28918119,0.00043379,-0.00243392,0.00135214,-0.00011969,-0.02318770,
+ -0.00046066,-0.06407426,0.19876073,-0.16004886,0.00846650,-0.00562617,
+ 0.00136338,-0.00068424,0.00302214,0.00032482,-0.00277536,-0.00193978,0
+ .00009745,0.00031734,-0.00083752,0.00038566,-0.00155374,-0.00025075,0.
+ 00133294,0.00358595,-0.00117445,0.00247279,0.05695957,-0.16574194,0.15
+ 317131,0.00097355,-0.00068270,-0.00044564,-0.00284327,0.00197125,0.001
+ 09636,-0.01049272,-0.01221545,-0.00407045,-0.06416395,-0.07946374,-0.0
+ 5623865,0.00720362,0.01256899,0.00707358,0.00162835,0.00155671,-0.0030
+ 8014,-0.00016577,0.00006277,0.00013210,-0.00011195,-0.00001084,0.00001
+ 409,-0.00019568,-0.00023566,-0.00012844,-0.00048789,0.00010446,-0.0012
+ 0637,0.07101029,0.00040710,0.00028272,-0.00006462,-0.00001387,-0.00005
+ 548,0.00042989,0.00109595,0.00214183,0.00033433,-0.07197896,-0.2342035
+ 1,-0.11631683,-0.01213375,-0.01755249,-0.01696269,0.00264149,-0.004579
+ 22,0.00328413,-0.00005609,-0.00004492,-0.00002550,0.00003655,-0.000010
+ 77,0.00000765,0.00004434,0.00005000,0.00005119,-0.00034899,-0.00020841
+ ,-0.00003605,0.07800892,0.24722254,-0.00080984,0.00062954,0.00015851,0
+ .00113408,-0.00098042,-0.00019659,0.00460677,0.00522137,0.00242398,-0.
+ 05721201,-0.11775368,-0.13428461,0.00440291,0.00808455,0.00708512,-0.0
+ 0067439,0.00190560,0.00055576,0.00014349,-0.00001754,-0.00009248,0.000
+ 00904,0.00001649,-0.00001849,0.00019823,0.00026686,0.00017383,-0.00039
+ 331,-0.00030336,-0.00014129,0.05700222,0.12624448,0.13495425,0.0047473
+ 4,-0.00508332,-0.00035357,0.00201815,0.01021889,0.00358271,-0.02189448
+ ,-0.00695437,0.01286867,-0.02499519,-0.00695234,-0.02699687,-0.0002325
+ 9,0.01318170,-0.01247746,-0.00897272,-0.00393432,0.00062082,-0.0006684
+ 6,0.00011773,0.00021842,-0.00030562,0.00009470,0.00027180,-0.00040901,
+ -0.00014466,-0.00004061,0.00000378,-0.00017404,-0.00006241,0.00065354,
+ 0.00267287,-0.01001459,0.04396568,-0.00027382,0.00028073,0.00002428,-0
+ .00112397,0.00013559,0.00120488,-0.00066089,0.00010758,0.00078570,0.00
+ 292559,-0.06464104,0.03980764,0.00345230,-0.00129575,0.03013271,0.0012
+ 9701,0.00160104,0.00061153,0.00006092,0.00002993,-0.00004938,0.0000404
+ 1,-0.00004420,-0.00000694,0.00026170,-0.00002713,-0.00025744,0.0007335
+ 3,0.00025700,-0.00041162,-0.00162885,0.00671174,-0.02408181,-0.0057431
+ 7,0.06171328,-0.00067666,0.00073746,0.00015782,-0.00053734,-0.00131801
+ ,0.00081290,0.00306329,0.00090650,-0.00118613,-0.03519241,0.04393150,-
+ 0.32507317,-0.00173290,-0.00075271,-0.00731082,0.00097729,-0.00075878,
+ 0.00086883,0.00002855,-0.00005281,-0.00003362,0.00007831,-0.00006279,-
+ 0.00006744,0.00031597,0.00008765,0.00002484,0.00070723,-0.00074430,0.0
+ 0038260,-0.00132878,0.00391067,-0.01208757,0.03483598,-0.04801614,0.34
+ 170036,0.00124104,-0.00065584,-0.00080335,0.00098655,0.00082179,-0.000
+ 52577,-0.00021750,-0.00102050,0.00005048,0.00045999,0.00056214,-0.0082
+ 2572,-0.06682415,0.00934460,-0.08793081,-0.00263632,0.00064507,-0.0112
+ 3990,-0.00016378,0.00009556,0.00049953,0.00001729,0.00003360,0.0001423
+ 0,-0.00029688,0.00004797,0.00019810,-0.00011713,0.00005008,0.00023505,
+ -0.00299641,0.00024495,0.00155978,0.00476411,0.00059719,-0.00093870,0.
+ 06429234,-0.00009417,0.00045269,0.00016182,-0.00018232,-0.00060637,-0.
+ 00003898,0.00014870,0.00034346,-0.00002922,0.00871266,-0.00208941,0.03
+ 049097,0.00918366,-0.05992876,0.02492390,-0.00829998,0.00424043,-0.027
+ 87025,-0.00020128,0.00009978,0.00008322,0.00020777,-0.00001197,-0.0000
+ 3688,0.00006471,-0.00004046,-0.00000957,-0.00019604,0.00011412,-0.0000
+ 8999,-0.00049978,0.00124920,-0.00019107,0.00286348,-0.00471118,0.00143
+ 519,-0.00916055,0.06341560,-0.00014993,0.00034429,-0.00010295,0.000064
+ 94,-0.00044492,0.00033222,0.00050742,0.00058044,-0.00007229,-0.0027498
+ 0,0.00005127,-0.00730543,-0.09881131,0.02493810,-0.29330007,-0.0034284
+ 9,0.00268274,-0.01267289,-0.00034948,-0.00012947,0.00016727,0.00006072
+ ,-0.00002693,0.00013758,0.00010526,-0.00005433,0.00000065,0.00005761,-
+ 0.00009419,0.00009896,0.00161808,0.00003362,0.00049533,-0.00267731,0.0
+ 0165012,0.00128772,0.10729903,-0.02712642,0.30932944,-0.01172931,0.005
+ 66349,0.01203058,-0.00081532,-0.00776502,0.00300901,0.00427371,0.00325
+ 687,0.00011157,-0.00770751,0.00458091,0.00071307,-0.00462973,-0.007379
+ 18,-0.01698680,-0.03755391,0.00665617,-0.06266122,-0.00158923,0.000190
+ 56,0.00027026,0.00078684,-0.00036022,-0.00049471,0.00001443,0.00024303
+ ,-0.00045974,0.00007176,0.00011600,0.00031434,-0.00009659,-0.00000833,
+ 0.00004106,0.00145061,-0.00026142,0.00088935,0.00522863,-0.00318542,-0
+ .00356437,0.05275389,0.00227354,-0.00103029,-0.00119108,0.00154266,0.0
+ 0091675,-0.00172031,-0.00030843,-0.00019300,-0.00004882,-0.00016077,0.
+ 00133347,-0.00040704,-0.00495055,0.00610899,-0.02577515,-0.00013071,-0
+ .05964910,0.01326240,0.00002854,-0.00006696,-0.00019296,-0.00035285,-0
+ .00002237,0.00023255,-0.00012032,0.00012646,0.00021850,0.00000780,-0.0
+ 0008253,-0.00003611,-0.00011628,0.00016767,0.00039679,-0.00020371,-0.0
+ 0029365,0.00063562,-0.00151408,-0.00367207,-0.00227453,-0.00114501,0.0
+ 5444984,0.00370571,-0.00166091,-0.00238230,-0.00005383,0.00287428,0.00
+ 055176,-0.00166201,-0.00152956,-0.00004926,0.00280227,-0.00013033,0.00
+ 081845,-0.00220930,0.00521990,-0.01035364,-0.07224713,0.00940438,-0.32
+ 590240,0.00015392,0.00012422,0.00014889,0.00013775,0.00021881,0.000108
+ 42,0.00024239,-0.00011854,0.00029368,0.00000460,-0.00001991,-0.0002163
+ 6,-0.00041654,-0.00005512,0.00043137,0.00034380,-0.00080549,0.00010840
+ ,-0.00235265,-0.00196564,0.00122943,0.07354544,-0.01047571,0.34221409,
+ -0.00847800,0.00897347,-0.00225486,-0.00006437,-0.00273613,0.00151576,
+ 0.00182746,0.00155849,0.00005333,0.00122094,-0.00133772,-0.00439128,0.
+ 00659550,-0.01685881,0.00591705,-0.04645443,0.06469842,-0.03091344,0.0
+ 0111198,0.00020257,-0.00007039,0.00027961,-0.00023361,-0.00052545,-0.0
+ 0008368,-0.00018039,-0.00003563,0.00013043,-0.00008854,0.00016354,0.00
+ 008488,-0.00061219,0.00000656,-0.00012515,0.00032348,-0.00048918,-0.00
+ 373779,0.00063856,0.00201764,-0.00045828,0.00515018,-0.00199441,0.0481
+ 5090,0.00012665,0.00036410,0.00032538,0.00011360,-0.00043019,-0.000573
+ 74,-0.00012093,0.00067603,0.00034221,-0.00328859,-0.00287555,-0.003667
+ 17,0.00862400,-0.01738096,0.01156505,0.05376118,-0.29085133,0.09051699
+ ,0.00009146,-0.00008545,-0.00030506,0.00024315,0.00016093,0.00001764,0
+ .00004949,0.00006402,-0.00004435,-0.00002857,0.00002303,-0.00001686,0.
+ 00058020,-0.00117089,0.00056220,0.00004055,0.00017607,0.00006094,-0.00
+ 009197,0.00114493,-0.00012980,-0.00060243,0.00190678,-0.00108038,-0.05
+ 949779,0.30827849,0.00505509,-0.00497621,0.00100226,0.00060545,0.00241
+ 007,-0.00098587,-0.00181801,-0.00124876,-0.00027914,-0.00128806,-0.002
+ 79706,0.00030440,0.00510105,-0.01188937,0.00733028,-0.03263565,0.08993
+ 070,-0.09011875,-0.00044784,-0.00023270,0.00022060,-0.00058556,0.00012
+ 483,0.00017193,0.00000677,0.00002790,0.00026755,-0.00012796,0.00000807
+ ,-0.00011489,-0.00002142,-0.00083515,0.00054287,-0.00011938,-0.0005880
+ 4,0.00041527,0.00203263,0.00026291,0.00037505,-0.00675785,0.02737586,-
+ 0.00700054,0.03100074,-0.09757306,0.08786898\\-0.00001513,0.00000666,-
+ 0.00000047,0.00000373,-0.00000690,0.00000061,0.00000809,0.00000038,-0.
+ 00000159,-0.00000233,0.00000181,-0.00000064,-0.00000707,-0.00000675,0.
+ 00000043,0.00001691,0.00000512,0.00000016,0.00000167,-0.00000078,-0.00
+ 000150,0.,-0.00000015,-0.00000091,0.00000006,0.00000053,-0.00000023,0.
+ 00000131,0.00000088,0.00000064,-0.00000183,-0.00000021,0.00000089,-0.0
+ 0000218,0.00000045,0.00000111,0.00000013,-0.00000058,0.00000021,-0.000
+ 00190,-0.00000015,0.00000086,-0.00000144,-0.00000030,0.00000044\\\@
+ The archive entry for this job was punched.
+
+
+ UNLESS WE CHANGE DIRECTIONS, WE WILL WIND UP WHERE WE ARE HEADED.
+     -- CONFUCIUS
+ Job cpu time:       0 days  0 hours  2 minutes 37.8 seconds.
+ Elapsed time:       0 days  0 hours  0 minutes 13.4 seconds.
+ File lengths (MBytes):  RWF=     25 Int=      0 D2E=      0 Chk=      2 Scr=      1
+ Normal termination of Gaussian 16 at Mon Dec  7 13:05:38 2026.
